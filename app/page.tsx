@@ -139,9 +139,9 @@ export default async function Page({ searchParams }: { searchParams?: Promise<{ 
       <ErrorBoundary>
         <Header />
       </ErrorBoundary>
-      <ErrorBoundary>
+      {/* <ErrorBoundary>
         {showClassicHero ? <Hero slides={plainSlides} /> : <HeroAppleScroll slides={plainSlides} />}
-      </ErrorBoundary>
+      </ErrorBoundary> */}
       <div className="section-render-optimize">
         <ErrorBoundary>
           <EngineeredServices />
