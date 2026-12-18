@@ -1,267 +1,651 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { Star, Sparkles, Quote } from 'lucide-react'
+import React, { useState, useEffect, useRef } from 'react'
+import Image from 'next/image'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Star, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
 import { openEstimateSheet } from './bottom-sheet-form'
 
-interface ReviewItem {
+interface ReviewStory {
+  id: string
   name: string
   initials: string
   property: string
-  rating: number
   tag: string
   text: string
+  images: [
+    { src: string; alt: string },
+    { src: string; alt: string },
+    { src: string; alt: string },
+  ]
 }
 
-const reviews: ReviewItem[] = [
+const REVIEW_STORIES: ReviewStory[] = [
   {
+    id: 'malhotra',
     name: 'Vikram & Neha Malhotra',
     initials: 'VM',
-    property: 'Godrej Woods, Sector 43, Noida (4 BHK)',
-    rating: 5,
+    property: 'Godrej Woods, Sector 43, Noida · 4 BHK',
     tag: 'Complete Handover',
     text: 'From the Italian marble polishing to the custom fluted acoustic living room, Green & Young delivered pure perfection in 45 days. The 3D VR walkthrough matched the physical handover 1:1.',
+    images: [
+      { src: '/images/interiors/penthouse-living.jpg', alt: 'Fluted acoustic living room at Godrej Woods' },
+      { src: '/images/interiors/dining-suite.jpg', alt: 'Monolith quartzite dining suite' },
+      { src: '/images/interiors/master-suite.jpg', alt: 'Bespoke master bedroom sanctuary' },
+    ],
   },
   {
+    id: 'bakshi',
     name: 'Col. Rajeshwar & Sunita Bakshi',
     initials: 'RB',
-    property: 'ATS Knightsbridge, Sector 124, Noida (Penthouse)',
-    rating: 5,
+    property: 'ATS Knightsbridge, Sector 124, Noida · Penthouse',
     tag: 'Super Luxury Handover',
-    text: 'Flawless modular kitchen with Blum hardware, quartz island, and bespoke veneer millwork. Zero hidden charges and the site engineers maintained pristine cleanliness.',
+    text: 'Flawless modular kitchen with Blum hardware, quartz island, and bespoke veneer millwork. Zero hidden charges and the site engineers maintained pristine cleanliness throughout.',
+    images: [
+      { src: '/images/interiors/modular-kitchen.jpg', alt: 'German precision quartz island kitchen' },
+      { src: '/images/interiors/modular-kitchen-2.jpg', alt: 'Concealed appliance wall cabinetry' },
+      { src: '/images/interiors/dining-suite.jpg', alt: 'Formal dining area handover' },
+    ],
   },
   {
+    id: 'roy',
     name: 'Dr. Ananya & Kunal Roy',
     initials: 'AR',
-    property: 'Jaypee Greens, Greater Noida (Golf Villa)',
-    rating: 5,
+    property: 'Jaypee Greens, Greater Noida · Golf Villa',
     tag: 'Villa Architecture',
-    text: 'Our double-height chandelier feature wall and custom onyx-backlit Mandir are absolute showstoppers. Their complete interior team handled civil & MEP hurdles effortlessly.',
+    text: 'Our double-height feature wall and custom onyx-backlit Mandir are absolute showstoppers. Their complete interior team handled civil and MEP hurdles effortlessly.',
+    images: [
+      { src: '/images/interiors/mandir-sanctuary.jpg', alt: 'Backlit translucent onyx Mandir sanctuary' },
+      { src: '/images/interiors/mandir-sanctuary-2.jpg', alt: 'Brass jaali puja room detail' },
+      { src: '/images/interiors/penthouse-living.jpg', alt: 'Double-height villa living lounge' },
+    ],
   },
   {
+    id: 'singhania',
     name: 'Siddharth & Priya Singhania',
     initials: 'SS',
-    property: 'DLF The Camellias, Gurgaon (Bespoke Suite)',
-    rating: 5,
+    property: 'DLF The Camellias, Gurgaon · Bespoke Suite',
     tag: 'Bespoke Millwork',
     text: 'Exceptional craftsmanship in walk-in wardrobes, concealed sensor lighting, and acoustic ceilings. Truly a five-star hotel sanctuary inside our private residence.',
+    images: [
+      { src: '/images/interiors/walkin-wardrobe.jpg', alt: 'Fluted glass walk-in wardrobe atelier' },
+      { src: '/images/interiors/walkin-wardrobe-2.jpg', alt: 'Custom sensor-lit dressing suite' },
+      { src: '/images/interiors/spa-bathroom.jpg', alt: 'Calacatta marble spa bathroom' },
+    ],
   },
   {
-    name: 'Rohit & Tanvi Agarwal',
-    initials: 'RA',
-    property: 'Mahagun Mezzaria, Sector 78, Noida (3 BHK)',
-    rating: 5,
-    tag: 'On-Time Handover',
-    text: 'Delivered in exactly 42 days with a comprehensive 10-year warranty document. Transparent milestone-based billing and remarkable attention to spatial ergonomics.',
-  },
-  {
+    id: 'rao',
     name: 'Harshvardhan & Divya Rao',
     initials: 'HR',
-    property: 'Ace Starlit, Sector 152, Noida (4 BHK)',
-    rating: 5,
-    tag: 'Complete Handover',
+    property: 'Ace Starlit, Sector 152, Noida · 4 BHK',
+    tag: 'On-Time Handover',
     text: 'The master suite with its floating vanity and ambient warm cove lighting exceeded every expectation. Green & Young turned our bare apartment shell into an architectural masterpiece.',
+    images: [
+      { src: '/images/interiors/master-suite-2.jpg', alt: 'Ambient cove-lit master suite' },
+      { src: '/images/interiors/spa-bathroom.jpg', alt: 'Luxury spa bath sanctuary' },
+      { src: '/images/interiors/walkin-wardrobe.jpg', alt: 'Walk-in wardrobe craftsmanship' },
+    ],
   },
   {
-    name: 'Deepak & Ritu Sen',
-    initials: 'DS',
-    property: 'Cleo County, Sector 121, Noida (3 BHK)',
-    rating: 5,
-    tag: 'Space Optimization',
-    text: 'Superb space optimization. Their hidden pantry and minimalist Scandinavian TV console maximize every square inch while looking effortlessly sophisticated.',
-  },
-  {
+    id: 'chawla',
     name: 'Abhishek & Pooja Chawla',
     initials: 'AC',
-    property: 'Gulshan Dynasty, Sector 144, Noida (Luxury Residence)',
-    rating: 5,
+    property: 'Gulshan Dynasty, Sector 144, Noida · Luxury Residence',
     tag: 'Executive Luxury',
     text: 'Unmatched quality of PU finish cabinetry, German architectural hardware, and daily WhatsApp site progress logs. Highly recommended for discerning homeowners.',
+    images: [
+      { src: '/images/interiors/media-lounge.jpg', alt: 'Acoustic midnight private cinema lounge' },
+      { src: '/images/interiors/penthouse-living.jpg', alt: 'Luxury residence living area' },
+      { src: '/images/interiors/modular-kitchen.jpg', alt: 'PU finish modular kitchen' },
+    ],
   },
 ]
 
 export function Reviews() {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null)
-  const [isInView, setIsInView] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
+  const runwayRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const collageRef = useRef<HTMLDivElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
+  const scrollHintRef = useRef<HTMLSpanElement>(null)
+  const counterTextRef = useRef<HTMLSpanElement>(null)
+  const archiveLabelRef = useRef<HTMLSpanElement>(null)
+  const prevBtnRef = useRef<HTMLButtonElement>(null)
+  const nextBtnRef = useRef<HTMLButtonElement>(null)
+  const stRef = useRef<ScrollTrigger | null>(null)
+  const activeIdxRef = useRef(0)
+  const hintHiddenRef = useRef(false)
+
+  // Used only as fallback when prefers-reduced-motion is enabled (0 React re-renders during normal scroll!)
+  const [reducedIdx, setReducedIdx] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  // Timeline proportions: stories occupy [0 -> STORY_END_RATIO], followed by brief rest & overlap recede
+  const STORY_SPAN = REVIEW_STORIES.length - 1
+  const REST_SPAN = 0.35
+  const RECEDE_SPAN = 1.35
+  const TOTAL_TIMELINE = STORY_SPAN + REST_SPAN + RECEDE_SPAN
+  const STORY_END_RATIO = STORY_SPAN / TOTAL_TIMELINE
 
   useEffect(() => {
-    const el = sectionRef.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting)
-      },
-      { rootMargin: '200px 0px', threshold: 0 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReducedMotion(mq.matches)
+    if (mq.matches || !runwayRef.current) return
 
-  // Duplicate reviews array to ensure seamless infinite looping
-  const duplicatedReviews = [...reviews, ...reviews]
+    gsap.registerPlugin(ScrollTrigger)
+    ScrollTrigger.config({ ignoreMobileResize: true })
+
+    const ctx = gsap.context(() => {
+      const total = REVIEW_STORIES.length
+      const textEls = gsap.utils.toArray<HTMLElement>('.review-text-layer')
+      const photo1Wraps = gsap.utils.toArray<HTMLElement>('.review-p1-wrap')
+      const photo2Wraps = gsap.utils.toArray<HTMLElement>('.review-p2-wrap')
+      const photo3Wraps = gsap.utils.toArray<HTMLElement>('.review-p3-wrap')
+      const photo1Imgs = gsap.utils.toArray<HTMLElement>('.review-p1-img')
+      const photo2Imgs = gsap.utils.toArray<HTMLElement>('.review-p2-img')
+      const photo3Imgs = gsap.utils.toArray<HTMLElement>('.review-p3-img')
+
+      // Initial state: Story 0 visible, Stories 1..N tucked behind left-edge curtain
+      textEls.forEach((el, i) => {
+        gsap.set(el, {
+          autoAlpha: i === 0 ? 1 : 0,
+          y: i === 0 ? 0 : 22,
+          force3D: true,
+        })
+      })
+
+      for (let i = 0; i < total; i++) {
+        const isFirst = i === 0
+        gsap.set([photo1Wraps[i], photo2Wraps[i], photo3Wraps[i]], {
+          xPercent: isFirst ? 0 : -102,
+          visibility: isFirst ? 'visible' : 'hidden',
+          zIndex: i + 1,
+          force3D: true,
+        })
+        gsap.set([photo1Imgs[i], photo2Imgs[i], photo3Imgs[i]], {
+          xPercent: isFirst ? 0 : 28,
+          scale: isFirst ? 1 : 1.08,
+          force3D: true,
+        })
+      }
+
+      if (progressBarRef.current) {
+        gsap.set(progressBarRef.current, {
+          scaleX: 1 / total,
+          transformOrigin: 'left center',
+          force3D: true,
+        })
+      }
+
+      // Native CSS `position: sticky` handles pinning on the GPU compositor thread (100% mobile-safe),
+      // while GSAP ScrollTrigger scrubs pure GPU translate3d transforms with 0 React re-renders!
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.inOut', force3D: true },
+        scrollTrigger: {
+          trigger: runwayRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const storyProgress = Math.min(1, self.progress / STORY_END_RATIO)
+            const idx = Math.min(total - 1, Math.round(storyProgress * (total - 1)))
+            if (idx !== activeIdxRef.current) {
+              activeIdxRef.current = idx
+              const num = String(idx + 1).padStart(2, '0')
+              if (counterTextRef.current) {
+                counterTextRef.current.textContent = `${num} / ${String(total).padStart(2, '0')}`
+              }
+              if (archiveLabelRef.current) {
+                archiveLabelRef.current.textContent = `Handover Archive · ${num}`
+              }
+              if (prevBtnRef.current) {
+                prevBtnRef.current.disabled = idx === 0
+              }
+              if (nextBtnRef.current) {
+                nextBtnRef.current.disabled = idx === total - 1
+              }
+            }
+            const shouldHideHint = self.progress > 0.04
+            if (shouldHideHint !== hintHiddenRef.current) {
+              hintHiddenRef.current = shouldHideHint
+              if (scrollHintRef.current) {
+                scrollHintRef.current.style.opacity = shouldHideHint ? '0' : '1'
+              }
+            }
+          },
+        },
+      })
+
+      stRef.current = tl.scrollTrigger ?? null
+
+      // Continuous scrubbed progress rail across the 6 stories
+      if (progressBarRef.current) {
+        tl.to(
+          progressBarRef.current,
+          { scaleX: 1, ease: 'none', duration: STORY_SPAN },
+          0
+        )
+      }
+
+      // Choreograph each chapter transition (i -> i + 1) using pure GPU translate3d (zero clip-path repaints!)
+      for (let i = 0; i < total - 1; i++) {
+        const t = i
+
+        // Outgoing text glides gently upward & fades
+        tl.to(
+          textEls[i],
+          { autoAlpha: 0, y: -18, duration: 0.36, ease: 'power2.in' },
+          t + 0.08
+        )
+        // Incoming text rises cleanly into place
+        tl.fromTo(
+          textEls[i + 1],
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, duration: 0.42, ease: 'power2.out' },
+          t + 0.36
+        )
+
+        // Subtle rightward parallax drift on outgoing collage images
+        tl.to(
+          [photo1Imgs[i], photo2Imgs[i], photo3Imgs[i]],
+          { xPercent: 12, duration: 0.65, ease: 'power1.out' },
+          t + 0.08
+        )
+
+        // Left-to-Right Staggered Curtain Reveal via pure GPU translate3d (unhide on entry, cull buried layer on cover)
+        tl.set(photo1Wraps[i + 1], { visibility: 'visible' }, t + 0.11)
+        tl.to(
+          photo1Wraps[i + 1],
+          { xPercent: 0, duration: 0.58, ease: 'power3.inOut' },
+          t + 0.12
+        )
+        tl.to(
+          photo1Imgs[i + 1],
+          { xPercent: 0, scale: 1, duration: 0.66, ease: 'power2.out' },
+          t + 0.12
+        )
+        tl.set(photo1Wraps[i], { visibility: 'hidden' }, t + 0.71)
+
+        tl.set(photo2Wraps[i + 1], { visibility: 'visible' }, t + 0.2)
+        tl.to(
+          photo2Wraps[i + 1],
+          { xPercent: 0, duration: 0.56, ease: 'power3.inOut' },
+          t + 0.21
+        )
+        tl.to(
+          photo2Imgs[i + 1],
+          { xPercent: 0, scale: 1, duration: 0.64, ease: 'power2.out' },
+          t + 0.21
+        )
+        tl.set(photo2Wraps[i], { visibility: 'hidden' }, t + 0.78)
+
+        tl.set(photo3Wraps[i + 1], { visibility: 'visible' }, t + 0.29)
+        tl.to(
+          photo3Wraps[i + 1],
+          { xPercent: 0, duration: 0.56, ease: 'power3.inOut' },
+          t + 0.3
+        )
+        tl.to(
+          photo3Imgs[i + 1],
+          { xPercent: 0, scale: 1, duration: 0.64, ease: 'power2.out' },
+          t + 0.3
+        )
+        tl.set(photo3Wraps[i], { visibility: 'hidden' }, t + 0.87)
+      }
+
+      // Final overlap phase: Reviews stays pinned while gently receding in depth
+      // as BeforeAfter rises smoothly from the bottom over it
+      if (stageRef.current) {
+        tl.to(
+          stageRef.current,
+          {
+            scale: 0.94,
+            y: -20,
+            opacity: 0.48,
+            ease: 'power1.inOut',
+            duration: RECEDE_SPAN,
+          },
+          STORY_SPAN + REST_SPAN
+        )
+      }
+    }, runwayRef)
+
+    return () => {
+      stRef.current = null
+      ctx.revert()
+    }
+  }, [STORY_END_RATIO, STORY_SPAN, REST_SPAN, RECEDE_SPAN])
+
+  // Interactive Prev / Next synced directly to the sticky runway scroll position
+  const jumpToStory = (delta: number) => {
+    const current = reducedMotion ? reducedIdx : activeIdxRef.current
+    const clamped = Math.max(0, Math.min(REVIEW_STORIES.length - 1, current + delta))
+    if (reducedMotion || !stRef.current) {
+      activeIdxRef.current = clamped
+      setReducedIdx(clamped)
+      return
+    }
+    const st = stRef.current
+    const progress = (clamped / (REVIEW_STORIES.length - 1)) * STORY_END_RATIO
+    const targetScrollY = st.start + progress * (st.end - st.start)
+    window.scrollTo({ top: targetScrollY, behavior: 'smooth' })
+  }
+
+  const toggleCollageExpand = () => {
+    if (!collageRef.current) return
+    const next = collageRef.current.dataset.expanded === 'true' ? 'false' : 'true'
+    collageRef.current.dataset.expanded = next
+  }
 
   return (
-    <section ref={sectionRef} id="reviews" className="py-12 sm:py-16 md:py-20 bg-[#060A07] relative overflow-hidden text-[#8E9F96]">
-      {/* Luxury Editorial Ambient Backlights */}
-      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full pointer-events-none transform-gpu" style={{ background: 'radial-gradient(ellipse at center, rgba(197,168,128,0.08) 0%, transparent 70%)' }} />
-      <div className="absolute bottom-1/4 right-1/3 translate-x-1/2 translate-y-1/2 w-[600px] h-[320px] rounded-full pointer-events-none transform-gpu" style={{ background: 'radial-gradient(ellipse at center, rgba(20,35,24,0.45) 0%, transparent 70%)' }} />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Editorial Section Header */}
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C5A880]/10 border border-[#C5A880]/20 text-[10px] sm:text-[11px] font-semibold tracking-widest text-[#D8BC95] uppercase mb-3.5 shadow-sm backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5A880]" />
-            <span>CLIENT EXPERIENCES</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight">
-            500+ Happy Homeowners &amp; <span className="text-[#D8BC95] italic font-normal">Commercial Spaces</span>
-          </h2>
-
-          <div className="flex items-center justify-center gap-2.5 mt-3 sm:mt-4">
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={15} className="fill-[#D8BC95] text-[#D8BC95] drop-shadow-[0_0_6px_rgba(216,188,149,0.35)]" />
-              ))}
-            </div>
-            <span className="text-xs sm:text-sm font-medium text-[#C5A880]/90">
-              4.7/5.0 Rating across Delhi NCR &middot; 100% On-Time Handover
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Infinite Scroll Slow Marquee Track */}
-      <div className="relative w-full overflow-hidden">
-        {/* Left and Right Vignette Fade Masks */}
+    <section
+      ref={runwayRef}
+      id="reviews"
+      aria-label="Client Experiences and Verified Homeowner Reviews"
+      className={`relative z-0 w-full bg-[#FAF8F5] select-none ${
+        reducedMotion
+          ? 'py-20'
+          : 'h-[430vh] sm:h-[470vh] lg:h-[500vh] -mb-[100svh]'
+      }`}
+    >
+      {/* NATIVE STICKY VIEWPORT: Stays pinned while BeforeAfter rises over it from the bottom */}
+      <div
+        className={`${reducedMotion ? 'relative' : 'sticky top-0 h-[100svh]'
+          } w-full overflow-hidden flex items-center py-6 sm:py-10 lg:py-16`}
+      >
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 md:w-44 bg-gradient-to-r from-[#060A07] via-[#060A07]/80 to-transparent z-20"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 md:w-44 bg-gradient-to-l from-[#060A07] via-[#060A07]/80 to-transparent z-20"
-          aria-hidden="true"
-        />
-
-        {/* Moving Ticker with Smoked Obsidian & Champagne Brass Cards */}
-        <div className="animate-marquee-reviews flex items-stretch gap-4 sm:gap-5 py-3 px-4" style={{ animationPlayState: isInView ? 'running' : 'paused' }}>
-          {duplicatedReviews.map((review, idx) => {
-            const isActive = activeIdx === idx
-            return (
-              <div
-                key={`${review.name}-${idx}`}
-                tabIndex={0}
-                onClick={() => setActiveIdx(activeIdx === idx ? null : idx)}
-                className={`relative shrink-0 w-[310px] sm:w-[360px] md:w-[390px] rounded-2xl p-5 sm:p-6 bg-gradient-to-b from-[#0F1611]/90 via-[#0B120E]/95 to-[#070D09] border transition-all duration-300 flex flex-col justify-between group overflow-hidden cursor-pointer select-none touch-manipulation ${
-                  isActive
-                    ? 'border-[#C5A880] shadow-[0_0_35px_rgba(197,168,128,0.35),inset_0_0_25px_rgba(197,168,128,0.15)] -translate-y-1'
-                    : 'border-[#C5A880]/20 hover:border-[#C5A880] active:border-[#C5A880] shadow-[0_12px_40px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(197,168,128,0.12)] hover:shadow-[0_0_35px_rgba(197,168,128,0.3),inset_0_0_25px_rgba(197,168,128,0.1)] active:shadow-[0_0_35px_rgba(197,168,128,0.3),inset_0_0_25px_rgba(197,168,128,0.1)] hover:-translate-y-1 active:-translate-y-1'
-                }`}
-              >
-                {/* Dynamic Golden Ambient Fill Sheen on Hover & Touch */}
-                <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-[#C5A880]/15 via-[#C5A880]/5 to-transparent transition-opacity duration-300 ${
-                    isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-active:opacity-100'
-                  }`}
-                />
-                <div
-                  className={`pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-20 bg-[#C5A880]/[0.08] rounded-full blur-2xl transition-all duration-300 ${
-                    isActive ? 'bg-[#C5A880]/30' : 'group-hover:bg-[#C5A880]/30 group-active:bg-[#C5A880]/30'
-                  }`}
-                />
-
-                <div className="relative z-10">
-                  {/* Top Row: Stars + Muted Champagne Category Tag */}
-                  <div className="flex items-center justify-between gap-2 mb-3.5">
-                    <div className="flex items-center gap-1">
-                      {[...Array(review.rating)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={13.5}
-                          className="fill-[#D8BC95] text-[#D8BC95] drop-shadow-[0_0_4px_rgba(216,188,149,0.3)] group-hover:drop-shadow-[0_0_8px_rgba(216,188,149,0.6)] transition-all"
-                        />
-                      ))}
-                    </div>
-                    <span
-                      className={`text-[10px] px-2.5 py-0.5 rounded-full font-sans font-medium tracking-wider uppercase transition-all ${
-                        isActive
-                          ? 'border-[#C5A880]/50 bg-[#C5A880]/20 text-[#FFF2DC]'
-                          : 'bg-[#C5A880]/10 border border-[#C5A880]/20 text-[#D8BC95] group-hover:border-[#C5A880]/50 group-hover:bg-[#C5A880]/20'
-                      }`}
-                    >
-                      {review.tag}
-                    </span>
-                  </div>
-
-                  {/* Decorative Quote Icon - Fills Solid Gold with Radiant Glow on Hover & Touch */}
-                  <div className="relative inline-block mb-2">
-                    <Quote
-                      className={`w-6 h-6 transition-all duration-300 stroke-[1.5] ${
-                        isActive
-                          ? 'fill-[#D8BC95] text-[#FFEABF] drop-shadow-[0_0_14px_rgba(216,188,149,0.95)] drop-shadow-[0_0_24px_rgba(197,168,128,0.5)] scale-110'
-                          : 'text-[#C5A880]/35 fill-transparent group-hover:fill-[#D8BC95] group-hover:text-[#FFEABF] group-hover:drop-shadow-[0_0_14px_rgba(216,188,149,0.95)] group-hover:drop-shadow-[0_0_24px_rgba(197,168,128,0.5)] group-hover:scale-110 group-active:fill-[#D8BC95] group-active:text-[#FFEABF] group-active:drop-shadow-[0_0_14px_rgba(216,188,149,0.95)] group-active:drop-shadow-[0_0_24px_rgba(197,168,128,0.5)] group-active:scale-110'
-                      }`}
-                    />
-                  </div>
-
-                  {/* Review Narrative in Editorial Warm Linen */}
-                  <p
-                    className={`leading-relaxed text-xs sm:text-[13px] font-normal italic transition-colors ${
-                      isActive ? 'text-white' : 'text-[#EAE6DF] group-hover:text-white'
-                    }`}
-                  >
-                    &ldquo;{review.text}&rdquo;
-                  </p>
-                </div>
-
-                {/* Bottom Row: Client Identity with Signet Bronze Monogram */}
-                <div
-                  className={`pt-4 mt-4 border-t flex items-center gap-3 relative z-10 transition-colors ${
-                    isActive ? 'border-[#C5A880]/35' : 'border-[#C5A880]/15 group-hover:border-[#C5A880]/35'
-                  }`}
-                >
-                  <div
-                    className={`w-9 h-9 rounded-full bg-gradient-to-br from-[#1C261E] to-[#121A14] text-[#D8BC95] border font-serif font-bold text-xs flex items-center justify-center shrink-0 transition-all duration-300 ${
-                      isActive
-                        ? 'border-[#C5A880] bg-[#C5A880]/20 shadow-[0_0_15px_rgba(197,168,128,0.5)]'
-                        : 'border-[#C5A880]/30 shadow-[0_2px_10px_rgba(0,0,0,0.3)] group-hover:border-[#C5A880] group-hover:bg-[#C5A880]/20 group-hover:shadow-[0_0_15px_rgba(197,168,128,0.5)] group-active:border-[#C5A880] group-active:bg-[#C5A880]/20 group-active:shadow-[0_0_15px_rgba(197,168,128,0.5)]'
-                    }`}
-                  >
-                    {review.initials}
-                  </div>
-                  <div className="min-w-0">
-                    <p
-                      className={`font-bold text-xs sm:text-sm truncate transition-colors ${
-                        isActive ? 'text-[#F4E6D0]' : 'text-[#FAF8F5] group-hover:text-[#F4E6D0]'
-                      }`}
-                    >
-                      {review.name}
-                    </p>
-                    <p
-                      className={`text-[10px] sm:text-[11px] truncate mt-0.5 transition-colors ${
-                        isActive ? 'text-[#D5CFC5]' : 'text-[#9E978C] group-hover:text-[#D5CFC5]'
-                      }`}
-                    >
-                      {review.property}
-                    </p>
-                  </div>
+          ref={stageRef}
+          className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 will-change-transform"
+        >
+          {/* Responsive 12-Column Editorial Split: Review Text Left · Scattered 3-Photo Collage Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-9 lg:gap-14 items-center">
+            {/* LEFT COLUMN: Uncluttered Editorial Review */}
+            <div className="lg:col-span-6 flex flex-col justify-between order-2 lg:order-1">
+              {/* Quiet Eyebrow + Trust Rating */}
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4 sm:mb-7 lg:mb-9">
+                <span className="h-px w-5 sm:w-6 bg-[#C5A880]" aria-hidden="true" />
+                <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.26em] text-[#8C6D3F] font-semibold">
+                  Client Stories
+                </span>
+                <span className="text-[#C5A880]/60" aria-hidden="true">·</span>
+                <div className="inline-flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={11} className="fill-[#C5A880] text-[#C5A880]" />
+                  ))}
+                  <span className="ml-1 text-[10px] sm:text-[11px] font-mono text-[#78716C]">
+                    4.7 · 500+ Homes
+                  </span>
                 </div>
               </div>
-            )
-          })}
-        </div>
-      </div>
 
-      {/* Luxury Trust Consultation Bar below Marquee */}
-      <div className="max-w-4xl mx-auto px-4 mt-8 sm:mt-10 text-center relative z-10">
-        <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 p-2 sm:p-2.5 rounded-full bg-[#0D140F]/80 border border-[#C5A880]/20 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(197,168,128,0.1)]">
-          <span className="text-xs text-[#D5CFC5] px-3">
-            Ready to turn your bare flat or villa into an architectural masterpiece?
-          </span>
-          <a
-            href="#estimate" onClick={(e) => { e.preventDefault(); openEstimateSheet(); }} className="inline-flex items-center justify-center px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-[#D8BC95] via-[#EAE1D0] to-[#D8BC95] hover:from-white hover:to-[#EAE1D0] text-[#0A110D] font-bold text-xs tracking-wide shadow-md hover:shadow-[0_0_20px_rgba(197,168,128,0.35)] transition-all duration-300 cursor-pointer">Plan Your Dream Home
-          </a>
+              {/* Stacked Scroll-Scrubbed Review Layers */}
+              <div className="relative min-h-[175px] sm:min-h-[215px] lg:min-h-[255px]">
+                {REVIEW_STORIES.map((story, idx) => (
+                  <div
+                    key={story.id}
+                    className={`review-text-layer absolute inset-0 flex flex-col justify-between ${reducedMotion ? (idx === reducedIdx ? 'opacity-100' : 'opacity-0 pointer-events-none') : ''
+                      }`}
+                  >
+                    <blockquote className="text-base sm:text-xl md:text-2xl lg:text-[27px] font-serif italic font-normal text-[#1C1917] leading-[1.42] sm:leading-[1.45] tracking-[-0.01em]">
+                      &ldquo;{story.text}&rdquo;
+                    </blockquote>
+
+                    {/* Homeowner Attribution */}
+                    <div className="mt-4 sm:mt-6 lg:mt-7 flex items-center gap-3">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C1917] text-[#DFBA73] font-serif font-bold text-xs flex items-center justify-center shrink-0">
+                        {story.initials}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <p className="font-serif font-bold text-sm sm:text-base text-[#1C1917]">
+                            {story.name}
+                          </p>
+                          <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C6D3F]">
+                            — {story.tag}
+                          </span>
+                        </div>
+                        <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 truncate">
+                          {story.property}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Minimal Navigation + Scrubbed Progress Rail + Quiet CTA */}
+              <div className="mt-5 sm:mt-8 lg:mt-10 pt-4 sm:pt-6 border-t border-[#E7E3DC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      ref={prevBtnRef}
+                      type="button"
+                      onClick={() => jumpToStory(-1)}
+                      disabled={reducedMotion ? reducedIdx === 0 : true}
+                      aria-label="Previous client review"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D8D0C5] bg-transparent hover:bg-[#1C1917] hover:text-[#FAF8F5] hover:border-[#1C1917] disabled:opacity-30 disabled:pointer-events-none text-[#1C1917] flex items-center justify-center transition-colors duration-300 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      ref={nextBtnRef}
+                      type="button"
+                      onClick={() => jumpToStory(1)}
+                      disabled={reducedMotion ? reducedIdx === REVIEW_STORIES.length - 1 : false}
+                      aria-label="Next client review"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D8D0C5] bg-transparent hover:bg-[#1C1917] hover:text-[#FAF8F5] hover:border-[#1C1917] disabled:opacity-30 disabled:pointer-events-none text-[#1C1917] flex items-center justify-center transition-colors duration-300 cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <span
+                    ref={counterTextRef}
+                    className="text-[10px] sm:text-[11px] font-mono tracking-widest text-[#78716C] tabular-nums ml-0.5"
+                  >
+                    {String((reducedMotion ? reducedIdx : 0) + 1).padStart(2, '0')} / {String(REVIEW_STORIES.length).padStart(2, '0')}
+                  </span>
+
+                  {/* Scrubbed Brass Progress Rail */}
+                  <div className="w-16 sm:w-24 h-[1.5px] bg-[#E0D8CD] relative overflow-hidden">
+                    <div
+                      ref={progressBarRef}
+                      className="absolute inset-0 bg-[#8C6D3F] will-change-transform"
+                      style={
+                        reducedMotion
+                          ? { transform: `scaleX(${(reducedIdx + 1) / REVIEW_STORIES.length})`, transformOrigin: 'left center' }
+                          : undefined
+                      }
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => openEstimateSheet()}
+                  className="group inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#1C1917] hover:text-[#8C6D3F] transition-colors duration-300 cursor-pointer"
+                >
+                  <span>Plan Your Dream Home</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6D3F] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </div>
+
+              {/* Whisper-Quiet Scroll Cue */}
+              {!reducedMotion && (
+                <span
+                  ref={scrollHintRef}
+                  className="mt-3 sm:mt-4 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.24em] text-[#8C6D3F]/65 transition-opacity duration-500"
+                >
+                  Scroll to glide through residences ↓
+                </span>
+              )}
+            </div>
+
+            {/* RIGHT COLUMN: Layered 3-Plane Architectural Editorial Collage with Fluted Stone Plinth */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <div
+                ref={collageRef}
+                data-expanded="false"
+                onClick={toggleCollageExpand}
+                onMouseLeave={() => {
+                  if (collageRef.current) collageRef.current.dataset.expanded = 'false'
+                }}
+                className="group/collage relative w-full h-[260px] sm:h-[360px] lg:h-[520px] max-w-[580px] mx-auto cursor-pointer touch-manipulation"
+              >
+                {/* Layer 0: Compact Sculpted Fluted-Alabaster Architectural Plinth (Lighter, deeper, inlaid brass frame) */}
+                <div
+                  className="pointer-events-none absolute left-[17%] right-[13%] top-[16%] bottom-[16%] rounded-[24px] bg-gradient-to-br from-[#FFFFFF] via-[#F9F6F0] to-[#F1EAE1] border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_20px_45px_-14px_rgba(140,109,63,0.18),0_6px_16px_-6px_rgba(28,25,23,0.07)] overflow-hidden z-0"
+                  aria-hidden="true"
+                >
+                  {/* Signature Fine Fluted Architectural Panelling Texture */}
+                  <div
+                    className="absolute inset-0 opacity-65"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(90deg, rgba(197,168,128,0.11) 0px, rgba(197,168,128,0.11) 1px, transparent 1px, transparent 14px)',
+                    }}
+                  />
+                  {/* Soft Sunlit Diagonal Sheen Across Plinth */}
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(135deg, rgba(255,255,255,0.75) 0%, transparent 48%, rgba(223,186,115,0.14) 100%)',
+                    }}
+                  />
+                  {/* Inlaid Champagne-Brass Inner Hairline Frame */}
+                  <div className="absolute inset-3 rounded-[16px] border border-[#C5A880]/28" />
+                </div>
+
+                {/* Architectural Studio Dot-Matrix Clusters (Pure CSS radial-gradient — 3 nodes instead of 72 SVG circles) */}
+                {/* 1. Lower-Left Cluster peeking beneath Photo 1 */}
+                <div
+                  className="pointer-events-none absolute -left-3.5 bottom-0 w-[78px] h-[65px] z-0"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(circle, rgba(197,168,128,0.48) 1.3px, transparent 1.3px)',
+                    backgroundSize: '13px 13px',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* 2. Upper-Right Cluster peeking behind Photo 2 */}
+                <div
+                  className="pointer-events-none absolute -right-3 -top-3.5 w-[65px] h-[78px] z-0"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(circle, rgba(197,168,128,0.45) 1.3px, transparent 1.3px)',
+                    backgroundSize: '13px 13px',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* 3. Subtle Mid-Top Pocket Cluster between Photo 1 & Photo 2 */}
+                <div
+                  className="pointer-events-none hidden sm:block absolute left-[45%] top-[1%] w-[52px] h-[39px] z-0"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(circle, rgba(197,168,128,0.36) 1.2px, transparent 1.2px)',
+                    backgroundSize: '13px 13px',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* Minimal Frameless Plate Stamp Anchored Directly Above Photo 1 */}
+                <div className="pointer-events-none hidden sm:inline-flex items-center gap-2 absolute left-0 top-[4.5%] z-20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8C6D3F]/80" />
+                  <span
+                    ref={archiveLabelRef}
+                    className="text-[9.5px] font-mono uppercase tracking-[0.26em] text-[#8C6D3F] font-semibold"
+                  >
+                    Handover Archive · 0{(reducedMotion ? reducedIdx : 0) + 1}
+                  </span>
+                </div>
+
+                {/* LAYER 1 (Back-Right Plane): Photo 2 — Smoothly glides outward up-right (Pure CSS, 0 re-renders) */}
+                <div
+                  className="absolute right-[3%] top-[2%] w-[44%] h-[44%] rounded-2xl overflow-hidden bg-[#EAE3DA] border border-white/80 shadow-[0_12px_26px_-6px_rgba(28,25,23,0.12)] transform-gpu z-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/collage:translate-x-3 group-hover/collage:-translate-y-3 group-data-[expanded=true]/collage:translate-x-3 group-data-[expanded=true]/collage:-translate-y-3"
+                  style={{ contain: 'layout paint' }}
+                >
+                  {REVIEW_STORIES.map((story, idx) => (
+                    <div
+                      key={`${story.id}-p2`}
+                      className={`review-p2-wrap absolute inset-0 overflow-hidden ${reducedMotion ? (idx === reducedIdx ? 'opacity-100 z-10' : 'opacity-0 z-0') : ''
+                        }`}
+                    >
+                      <div className="review-p2-img relative w-full h-full">
+                        <Image
+                          src={story.images[1].src}
+                          alt={story.images[1].alt}
+                          fill
+                          sizes="(max-width: 768px) 200px, 250px"
+                          quality={75}
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                  <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tr from-black/15 via-transparent to-white/10" />
+                </div>
+
+                {/* LAYER 2 (Midground Focal Anchor): Photo 1 — Smoothly glides outward left (Pure CSS, 0 re-renders) */}
+                <div
+                  className="absolute left-0 top-[12%] w-[58%] h-[78%] rounded-2xl overflow-hidden bg-[#EAE3DA] border border-white/85 shadow-[0_20px_44px_-12px_rgba(28,25,23,0.2)] transform-gpu z-20 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/collage:-translate-x-3.5 group-data-[expanded=true]/collage:-translate-x-3.5"
+                  style={{ contain: 'layout paint' }}
+                >
+                  {REVIEW_STORIES.map((story, idx) => (
+                    <div
+                      key={`${story.id}-p1`}
+                      className={`review-p1-wrap absolute inset-0 overflow-hidden ${reducedMotion ? (idx === reducedIdx ? 'opacity-100 z-10' : 'opacity-0 z-0') : ''
+                        }`}
+                    >
+                      <div className="review-p1-img relative w-full h-full">
+                        <Image
+                          src={story.images[0].src}
+                          alt={story.images[0].alt}
+                          fill
+                          sizes="(max-width: 768px) 260px, 330px"
+                          quality={75}
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                  <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-t from-black/20 via-transparent to-white/10" />
+                </div>
+
+                {/* LAYER 3 (Foreground Closest Plane): Photo 3 — Smoothly glides outward down-right (Pure CSS, 0 re-renders) */}
+                <div
+                  className="absolute right-0 bottom-[2%] w-[47%] h-[44%] rounded-2xl overflow-hidden bg-[#EAE3DA] border-[1.5px] border-white/95 shadow-[0_24px_50px_-12px_rgba(28,25,23,0.26)] transform-gpu z-30 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/collage:translate-x-3.5 group-hover/collage:translate-y-3 group-data-[expanded=true]/collage:translate-x-3.5 group-data-[expanded=true]/collage:translate-y-3"
+                  style={{ contain: 'layout paint' }}
+                >
+                  {REVIEW_STORIES.map((story, idx) => (
+                    <div
+                      key={`${story.id}-p3`}
+                      className={`review-p3-wrap absolute inset-0 overflow-hidden ${reducedMotion ? (idx === reducedIdx ? 'opacity-100 z-10' : 'opacity-0 z-0') : ''
+                        }`}
+                    >
+                      <div className="review-p3-img relative w-full h-full">
+                        <Image
+                          src={story.images[2].src}
+                          alt={story.images[2].alt}
+                          fill
+                          sizes="(max-width: 768px) 220px, 270px"
+                          quality={75}
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                  <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tl from-black/15 via-transparent to-white/15" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

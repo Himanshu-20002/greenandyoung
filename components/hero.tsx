@@ -296,14 +296,14 @@ export function Hero({ slides = [] }: Props) {
       <section
         ref={heroRef}
         id="home"
-        className="min-h-[100dvh] lg:h-[100dvh] bg-[#0F0D0C] pt-40 sm:pt-32 lg:pt-22 pb-4 sm:pb-6 px-4 md:px-8 relative overflow-hidden flex flex-col justify-between"
+        className="min-h-[100dvh] lg:h-[100dvh] bg-white pt-40 sm:pt-32 lg:pt-22 pb-4 sm:pb-6 px-4 md:px-8 relative overflow-hidden flex flex-col justify-between"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        {/* Background Slides Carousel - Covers the full first fold; dark fade only on the bottom 20% */}
+        {/* Background Slides Carousel - Clean airy white aesthetic with soft white fades */}
         <div className="absolute inset-0 z-0 overflow-hidden select-none">
           {activeSlides.map((slide, idx) => {
             // Lazy load non-active slides (only mount image tag for current, next or previous slides)
@@ -327,13 +327,11 @@ export function Hero({ slides = [] }: Props) {
               </div>
             )
           })}
-          {/* Light overall tint for text legibility + dark fade covering only the bottom 20% */}
-          <div className="absolute inset-0 bg-black/30" />
+          {/* Clean, unwashed real photo — only a tight white bottom edge fade into the white lookbook section */}
           <div
             className="absolute inset-0"
-            style={{ background: 'linear-gradient(to top, #0F0D0C 0%, rgba(15,13,12,0.9) 6%, rgba(15,13,12,0) 20%)' }}
+            style={{ background: 'linear-gradient(to top, #FFFFFF 0%, rgba(255,255,255,0.92) 4%, rgba(255,255,255,0) 14%)' }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0D]/40 via-transparent to-[#0D0D0D]/40" />
         </div>
 
         {/* Glow overlays */}
@@ -352,86 +350,86 @@ export function Hero({ slides = [] }: Props) {
             >
               {/* Tagline */}
               <div className="space-y-1.5 sm:space-y-2">
-                <span className="text-accent font-semibold text-[11px] sm:text-xs tracking-[0.3em] uppercase block">
+                <span className="text-[#F3D8A0] font-semibold text-[11px] sm:text-xs tracking-[0.3em] uppercase block [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">
                   Welcome to {siteConfig.name}
                 </span>
-                <h1 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[44px] font-serif font-extrabold text-white leading-[1.15] tracking-tight drop-shadow-md">
+                <h1 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[44px] font-serif font-extrabold text-white leading-[1.15] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.45)]">
                   Design Your Home<br />
-                  With The <span className="bg-gradient-to-r from-[#DFBA73] via-[#FFEAA7] to-[#B59250] bg-clip-text text-transparent font-serif italic font-medium drop-shadow-[0_0_12px_rgba(223,186,115,0.4)]">Experts.</span>
+                  With The <span className="bg-gradient-to-r from-[#F3D8A0] via-[#FFEAA7] to-[#DFBA73] bg-clip-text text-transparent font-serif italic font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">Experts.</span>
                 </h1>
-                <p className="text-base sm:text-lg lg:text-xl font-medium text-[#E8D4B8] tracking-wide mt-1">
+                <p className="text-base sm:text-lg lg:text-xl font-medium text-[#F5E6CC] tracking-wide mt-1 [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
                   3D Design &amp; Measurement.
                 </p>
               </div>
 
               {/* Subtitle */}
-              <p className="text-xs sm:text-sm text-white/70 max-w-md leading-relaxed font-medium drop-shadow line-clamp-2">
+              <p className="text-xs sm:text-sm text-white/90 max-w-md leading-relaxed font-medium [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] line-clamp-2">
                 7+ Years of Design Excellence. Turning bare-shell houses into luxury dream homes across Noida &amp; Delhi NCR.
               </p>
 
               {/* Dynamic Custom Promotions Badge */}
-              <div className="inline-flex items-center gap-3 bg-black/60 border border-accent/20 rounded-xl p-2 sm:p-2.5 pr-4 max-w-md shadow-xl backdrop-blur-md">
-                <div className="bg-gradient-to-r from-accent to-[#A38865] text-black font-extrabold text-[8.5px] uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-sm">
+              <div className="inline-flex items-center gap-3 bg-white/90 border border-[#DFBA73]/50 rounded-xl p-2 sm:p-2.5 pr-4 max-w-md shadow-[0_8px_28px_rgba(28,25,23,0.12)] backdrop-blur-md">
+                <div className="bg-gradient-to-r from-[#DFBA73] to-[#B59250] text-[#1C1917] font-extrabold text-[8.5px] uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-xs">
                   {activeSlide.badgeLabel || 'FREE 3D CONSULTATION'}
                 </div>
                 <div className="text-left">
-                  <span className="block text-white font-serif font-bold text-xs sm:text-sm tracking-wide leading-tight">
+                  <span className="block text-[#1C1917] font-serif font-bold text-xs sm:text-sm tracking-wide leading-tight">
                     {activeSlide.badgeText || '3D Design & Measurement'}
                   </span>
-                  <span className="block text-[8px] uppercase tracking-widest text-white/50 mt-0.5">
+                  <span className="block text-[8px] uppercase tracking-widest text-[#6B5D50] mt-0.5">
                     Complete Home Setup
                   </span>
                 </div>
               </div>
 
               {/* Stats Badges */}
-              <div className="grid grid-cols-3 gap-2.5 max-w-md border-t border-b border-white/5 py-2.5">
+              <div className="grid grid-cols-3 gap-2.5 max-w-md border-t border-b border-white/25 py-2.5">
                 <div className="text-center sm:text-left flex flex-col sm:flex-row items-center gap-2">
-                  <div className="w-8 h-8 rounded-full border border-accent/35 flex items-center justify-center bg-accent/5 shrink-0">
-                    <Users className="w-4 h-4 text-accent" />
+                  <div className="w-8 h-8 rounded-full border border-[#DFBA73]/60 flex items-center justify-center bg-white/90 shrink-0 shadow-xs">
+                    <Users className="w-4 h-4 text-[#9A7842]" />
                   </div>
                   <div>
-                    <span className="block text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight">500+</span>
-                    <span className="block text-[8.5px] text-white/60 uppercase font-bold tracking-wider mt-0.5">Homes Crafted</span>
+                    <span className="block text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">500+</span>
+                    <span className="block text-[8.5px] text-white/85 uppercase font-bold tracking-wider mt-0.5 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Homes Crafted</span>
                   </div>
                 </div>
-                <div className="text-center sm:text-left flex flex-col sm:flex-row items-center gap-2 border-l border-r border-white/5 px-2">
-                  <div className="w-8 h-8 rounded-full border border-accent/35 flex items-center justify-center bg-accent/5 shrink-0">
-                    <Star className="w-4 h-4 text-accent" />
+                <div className="text-center sm:text-left flex flex-col sm:flex-row items-center gap-2 border-l border-r border-white/25 px-2">
+                  <div className="w-8 h-8 rounded-full border border-[#DFBA73]/60 flex items-center justify-center bg-white/90 shrink-0 shadow-xs">
+                    <Star className="w-4 h-4 text-[#9A7842]" />
                   </div>
                   <div>
-                    <span className="block text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight">7+ Years</span>
-                    <span className="block text-[8.5px] text-white/60 uppercase font-bold tracking-wider mt-0.5">Excellence</span>
+                    <span className="block text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">7+ Years</span>
+                    <span className="block text-[8.5px] text-white/85 uppercase font-bold tracking-wider mt-0.5 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Excellence</span>
                   </div>
                 </div>
                 <div className="text-center sm:text-left flex flex-col sm:flex-row items-center gap-2">
-                  <div className="w-8 h-8 rounded-full border border-accent/35 flex items-center justify-center bg-accent/5 shrink-0">
-                    <Award className="w-4 h-4 text-accent" />
+                  <div className="w-8 h-8 rounded-full border border-[#DFBA73]/60 flex items-center justify-center bg-white/90 shrink-0 shadow-xs">
+                    <Award className="w-4 h-4 text-[#9A7842]" />
                   </div>
                   <div>
-                    <span className="block text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight">10-Year</span>
-                    <span className="block text-[8.5px] text-white/60 uppercase font-bold tracking-wider mt-0.5">Warranty</span>
+                    <span className="block text-sm sm:text-base font-extrabold text-white tracking-wide leading-tight [text-shadow:0_1px_10px_rgba(0,0,0,0.45)]">10-Year</span>
+                    <span className="block text-[8.5px] text-white/85 uppercase font-bold tracking-wider mt-0.5 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Warranty</span>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <button type="button" onClick={(e) => { handleCTAClick(e); openEstimateSheet(); }} className="bg-gradient-to-r from-[#DFBA73] to-[#B59250] text-black text-center font-extrabold text-xs uppercase tracking-widest px-7 py-3.5 rounded-xl shadow-lg shadow-accent/10 hover:from-[#8A7142] hover:to-[#6E5932] transition-all flex items-center justify-center gap-2 cursor-pointer"><Calendar className="w-4 h-4" /> Plan Your Dream Home</button>
+                <button type="button" onClick={(e) => { handleCTAClick(e); openEstimateSheet(); }} className="bg-gradient-to-r from-[#DFBA73] to-[#B59250] text-[#1C1917] text-center font-extrabold text-xs uppercase tracking-widest px-7 py-3.5 rounded-xl shadow-[0_8px_24px_rgba(181,146,80,0.3)] hover:from-[#C9A45C] hover:to-[#9A7842] transition-all flex items-center justify-center gap-2 cursor-pointer"><Calendar className="w-4 h-4" /> Plan Your Dream Home</button>
                 <a
                   href={`tel:${siteConfig.phone.primaryRaw}`}
-                  className="bg-black/40 border border-white/10 hover:bg-black/60 text-white text-center font-extrabold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="bg-white/90 border border-white/60 hover:bg-white text-[#1C1917] text-center font-extrabold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl shadow-sm backdrop-blur-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Phone className="w-4 h-4 text-accent" />
+                  <Phone className="w-4 h-4 text-[#9A7842]" />
                   Let&apos;s Talk
                 </a>
                 <a
                   href={siteConfig.whatsapp.directLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-black/40 border border-white/10 hover:bg-black/60 text-white text-center font-extrabold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="bg-white/90 border border-white/60 hover:bg-white text-[#1C1917] text-center font-extrabold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl shadow-sm backdrop-blur-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-500" />
+                  <MessageCircle className="w-4 h-4 text-emerald-600" />
                   WhatsApp
                 </a>
               </div>
@@ -483,7 +481,7 @@ export function Hero({ slides = [] }: Props) {
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="absolute -left-14 sm:-left-22 md:-left-30 lg:-left-34 xl:-left-42 top-1/2 -translate-y-1/2 w-[75px] h-[220px] sm:w-[115px] sm:h-[285px] lg:w-[135px] lg:h-[315px] xl:w-[145px] xl:h-[335px] z-10 opacity-40 sm:opacity-45 hover:opacity-90 hover:scale-[1.03] transition-all duration-500 cursor-pointer group/left drop-shadow-[0_10px_25px_rgba(0,0,0,0.5)]"
+                  className="absolute -left-14 sm:-left-22 md:-left-30 lg:-left-34 xl:-left-42 top-1/2 -translate-y-1/2 w-[75px] h-[220px] sm:w-[115px] sm:h-[285px] lg:w-[135px] lg:h-[315px] xl:w-[145px] xl:h-[335px] z-10 opacity-55 sm:opacity-60 hover:opacity-95 hover:scale-[1.03] transition-all duration-500 cursor-pointer group/left drop-shadow-[0_10px_25px_rgba(140,109,69,0.18)]"
                   style={{ transform: 'perspective(1000px) rotateY(-6deg)' }}
                   aria-label="Previous interior slide"
                 >
@@ -517,13 +515,13 @@ export function Hero({ slides = [] }: Props) {
                         <stop offset="100%" stopColor="#B59250" stopOpacity="0" />
                       </linearGradient>
                       <linearGradient id="leftMirrorGrad" x1="0" y1="1" x2="0" y2="0">
-                        <stop offset="0%" stopColor="#000000" stopOpacity="0.55" />
-                        <stop offset="50%" stopColor="#000000" stopOpacity="0.2" />
-                        <stop offset="100%" stopColor="#000000" stopOpacity="0.05" />
+                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.12" />
+                        <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0" />
+                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                       </linearGradient>
                       <radialGradient id="leftMirrorVignette" cx="50%" cy="50%" r="50%">
-                        <stop offset="40%" stopColor="#000000" stopOpacity="0" />
-                        <stop offset="100%" stopColor="#000000" stopOpacity="0.45" />
+                        <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0" />
+                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.08" />
                       </radialGradient>
                     </defs>
 
@@ -568,7 +566,7 @@ export function Hero({ slides = [] }: Props) {
                   </svg>
 
                   {/* Left Pill Tag Indicator */}
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-black/85 border border-[#DFBA73]/40 text-[8px] sm:text-[9px] font-mono text-[#DFBA73] tracking-wider uppercase whitespace-nowrap opacity-0 group-hover/left:opacity-100 transition-opacity z-20 flex items-center gap-1 shadow-md">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white/90 border border-[#DFBA73]/60 text-[8px] sm:text-[9px] font-mono text-[#8C6D45] tracking-wider uppercase whitespace-nowrap opacity-0 group-hover/left:opacity-100 transition-opacity z-20 flex items-center gap-1 shadow-sm">
                     <ChevronLeft className="w-2.5 h-2.5" />
                     <span>Prev</span>
                   </div>
@@ -598,16 +596,16 @@ export function Hero({ slides = [] }: Props) {
                   </div>
 
                   {/* Indian Golden Premium Mirror Outer Ring */}
-                  <div className="absolute inset-[-10px] sm:inset-[-12px] rounded-t-full rounded-b-[2.5rem] border-[4px] border-[#DFBA73] pointer-events-none z-10 shadow-[0_20px_45px_rgba(0,0,0,0.45),0_0_25px_rgba(223,186,115,0.4)]">
+                  <div className="absolute inset-[-10px] sm:inset-[-12px] rounded-t-full rounded-b-[2.5rem] border-[4px] border-[#DFBA73] pointer-events-none z-10 shadow-[0_20px_45px_rgba(181,146,80,0.22),0_0_25px_rgba(223,186,115,0.3)]">
                     <div className="absolute inset-[3px] rounded-t-full rounded-b-[2.2rem] border-[1.5px] border-dashed border-[#B59250]" />
-                    <div className="absolute inset-[-6px] rounded-t-full rounded-b-[2.7rem] border border-[#FFEAA7]/30" />
+                    <div className="absolute inset-[-6px] rounded-t-full rounded-b-[2.7rem] border border-[#FFEAA7]/50" />
                   </div>
 
                   {/* Model Image Frame - Linked to the package / category detail */}
                   <a
                     href={linkedHref}
                     onClick={handleCTAClick}
-                    className="relative w-full h-full rounded-t-full rounded-b-3xl overflow-hidden border border-accent/30 shadow-inner bg-black/40 group block cursor-pointer"
+                    className="relative w-full h-full rounded-t-full rounded-b-3xl overflow-hidden border border-accent/30 shadow-inner bg-white/60 group block cursor-pointer"
                   >
                     <Image
                       src={activeSlide.frameImage}
@@ -617,7 +615,7 @@ export function Hero({ slides = [] }: Props) {
                       sizes="(max-width: 640px) 300px, 340px"
                       className="object-cover object-center scale-[1.03] group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-white/25 via-transparent to-transparent opacity-60" />
                   </a>
                 </div>
 
@@ -625,7 +623,7 @@ export function Hero({ slides = [] }: Props) {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="absolute -right-14 sm:-right-22 md:-right-30 lg:-right-34 xl:-right-42 top-1/2 -translate-y-1/2 w-[75px] h-[220px] sm:w-[115px] sm:h-[285px] lg:w-[135px] lg:h-[315px] xl:w-[145px] xl:h-[335px] z-10 opacity-40 sm:opacity-45 hover:opacity-90 hover:scale-[1.03] transition-all duration-500 cursor-pointer group/right drop-shadow-[0_10px_25px_rgba(0,0,0,0.5)]"
+                  className="absolute -right-14 sm:-right-22 md:-right-30 lg:-right-34 xl:-right-42 top-1/2 -translate-y-1/2 w-[75px] h-[220px] sm:w-[115px] sm:h-[285px] lg:w-[135px] lg:h-[315px] xl:w-[145px] xl:h-[335px] z-10 opacity-55 sm:opacity-60 hover:opacity-95 hover:scale-[1.03] transition-all duration-500 cursor-pointer group/right drop-shadow-[0_10px_25px_rgba(140,109,69,0.18)]"
                   style={{ transform: 'perspective(1000px) rotateY(6deg)' }}
                   aria-label="Next interior slide"
                 >
@@ -659,13 +657,13 @@ export function Hero({ slides = [] }: Props) {
                         <stop offset="100%" stopColor="#B59250" stopOpacity="0" />
                       </linearGradient>
                       <linearGradient id="rightMirrorGrad" x1="0" y1="1" x2="0" y2="0">
-                        <stop offset="0%" stopColor="#000000" stopOpacity="0.55" />
-                        <stop offset="50%" stopColor="#000000" stopOpacity="0.2" />
-                        <stop offset="100%" stopColor="#000000" stopOpacity="0.05" />
+                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.12" />
+                        <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0" />
+                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
                       </linearGradient>
                       <radialGradient id="rightMirrorVignette" cx="50%" cy="50%" r="50%">
-                        <stop offset="40%" stopColor="#000000" stopOpacity="0" />
-                        <stop offset="100%" stopColor="#000000" stopOpacity="0.45" />
+                        <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0" />
+                        <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.08" />
                       </radialGradient>
                     </defs>
 
@@ -710,7 +708,7 @@ export function Hero({ slides = [] }: Props) {
                   </svg>
 
                   {/* Right Pill Tag Indicator */}
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-black/85 border border-[#DFBA73]/40 text-[8px] sm:text-[9px] font-mono text-[#DFBA73] tracking-wider uppercase whitespace-nowrap opacity-0 group-hover/right:opacity-100 transition-opacity z-20 flex items-center gap-1 shadow-md">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-white/90 border border-[#DFBA73]/60 text-[8px] sm:text-[9px] font-mono text-[#8C6D45] tracking-wider uppercase whitespace-nowrap opacity-0 group-hover/right:opacity-100 transition-opacity z-20 flex items-center gap-1 shadow-sm">
                     <span>Next</span>
                     <ChevronRight className="w-2.5 h-2.5" />
                   </div>
@@ -718,18 +716,18 @@ export function Hero({ slides = [] }: Props) {
               </div>
 
               {/* Mini Floating Offer Badge on Right (Desktop Only) */}
-              <div className="hidden xl:flex absolute -right-6 top-1/6 bg-black/90 border border-accent/30 rounded-2xl p-4 shadow-2xl backdrop-blur-md flex-col items-center gap-1.5 w-48 text-center z-30">
-                <span className="text-[8px] font-extrabold uppercase tracking-widest text-accent">{activeSlide.badgeLabel}</span>
-                <span className="font-serif text-base font-bold text-white leading-tight">{activeSlide.badgeText}</span>
-                <span className="text-[8px] uppercase tracking-wider text-white/70 font-semibold leading-normal">Exclusive Experience</span>
-                <button type="button" onClick={() => openEstimateSheet()} className="mt-1.5 text-[8px] font-extrabold uppercase tracking-widest text-black bg-gradient-to-r from-[#DFBA73] to-[#B59250] px-3.5 py-1.5 rounded-lg flex items-center gap-1 hover:from-[#8A7142] hover:to-[#6E5932] transition-all cursor-pointer">Plan <ArrowUpRight className="w-2.5 h-2.5 stroke-[2.2]" /></button>
+              <div className="hidden xl:flex absolute -right-6 top-1/6 bg-white/92 border border-[#DFBA73]/45 rounded-2xl p-4 shadow-[0_16px_40px_rgba(28,25,23,0.10)] backdrop-blur-md flex-col items-center gap-1.5 w-48 text-center z-30">
+                <span className="text-[8px] font-extrabold uppercase tracking-widest text-[#9A7842]">{activeSlide.badgeLabel}</span>
+                <span className="font-serif text-base font-bold text-[#1C1917] leading-tight">{activeSlide.badgeText}</span>
+                <span className="text-[8px] uppercase tracking-wider text-[#574E46] font-semibold leading-normal">Exclusive Experience</span>
+                <button type="button" onClick={() => openEstimateSheet()} className="mt-1.5 text-[8px] font-extrabold uppercase tracking-widest text-[#1C1917] bg-gradient-to-r from-[#DFBA73] to-[#B59250] px-3.5 py-1.5 rounded-lg flex items-center gap-1 hover:from-[#C9A45C] hover:to-[#9A7842] transition-all cursor-pointer">Plan <ArrowUpRight className="w-2.5 h-2.5 stroke-[2.2]" /></button>
               </div>
 
               {/* Indicator Dots and Navigation Controls */}
               <div className="flex items-center gap-4 mt-5 justify-center z-20">
                 <button
                   onClick={handlePrev}
-                  className="w-7 h-7 rounded-full border border-white/10 bg-black/40 hover:border-accent hover:text-accent flex items-center justify-center text-white/75 transition-all cursor-pointer"
+                  className="w-7 h-7 rounded-full border border-[#1C1917]/15 bg-white/85 hover:border-[#B59250] hover:text-[#9A7842] flex items-center justify-center text-[#1C1917]/75 shadow-xs backdrop-blur-sm transition-all cursor-pointer"
                   aria-label="Previous Slide"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -740,7 +738,7 @@ export function Hero({ slides = [] }: Props) {
                     <button
                       key={idx}
                       onClick={() => handleDotClick(idx)}
-                      className={`h-1.5 rounded-full cursor-pointer transition-all ${idx === currentIndex ? 'bg-accent w-6' : 'bg-white/20 hover:bg-white/40 w-1.5'
+                      className={`h-1.5 rounded-full cursor-pointer transition-all ${idx === currentIndex ? 'bg-[#B59250] w-6' : 'bg-[#1C1917]/20 hover:bg-[#1C1917]/40 w-1.5'
                         }`}
                       aria-label={`Go to slide ${idx + 1}`}
                     />
@@ -749,7 +747,7 @@ export function Hero({ slides = [] }: Props) {
 
                 <button
                   onClick={handleNext}
-                  className="w-7 h-7 rounded-full border border-white/10 bg-black/40 hover:border-accent hover:text-accent flex items-center justify-center text-white/75 transition-all cursor-pointer"
+                  className="w-7 h-7 rounded-full border border-[#1C1917]/15 bg-white/85 hover:border-[#B59250] hover:text-[#9A7842] flex items-center justify-center text-[#1C1917]/75 shadow-xs backdrop-blur-sm transition-all cursor-pointer"
                   aria-label="Next Slide"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -763,7 +761,7 @@ export function Hero({ slides = [] }: Props) {
         <div className="w-full flex justify-center pb-2 z-10">
           <a
             href="#hero-lookbook"
-            className="inline-flex items-center gap-2 text-[10px] font-mono tracking-widest uppercase text-[#DFBA73] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-[10px] font-mono font-semibold tracking-widest uppercase text-[#8C6D45] hover:text-[#1C1917] transition-colors"
           >
             <span>Explore Spaces &amp; Guarantees</span>
             <span className="animate-bounce text-xs">↓</span>
@@ -771,33 +769,33 @@ export function Hero({ slides = [] }: Props) {
         </div>
       </section>
 
-      {/* SECTION 2: Complete Living Spaces Lookbook & 4 Value Proposition Cards (Seamless Gradient & High Contrast) */}
+      {/* SECTION 2: Complete Living Spaces Lookbook & 4 Value Proposition Cards (Seamless Clean White Transition) */}
       <section
         id="hero-lookbook"
-        className="relative bg-gradient-to-b from-[#0F0D0C] via-[#F3E5CA] to-[#FAF8F5] pt-12 pb-16 px-4 md:px-8 overflow-hidden select-none"
+        className="relative bg-gradient-to-b from-white via-[#FBF8F3] to-[#FAF8F5] pt-12 pb-16 px-4 md:px-8 overflow-hidden select-none"
       >
         <div className="max-w-7xl mx-auto space-y-8 relative z-10">
           {/* Dynamic Lookbook/Portfolio Film-strip Header */}
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#DFBA73] block drop-shadow-xs">
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#9A7842] block">
                 {hasPackagePortfolio ? `${activeSlide.package?.title} lookbook` : 'Complete Living Spaces'}
               </span>
-              <p className="text-xs sm:text-sm text-white/80 font-medium mt-1">
+              <p className="text-xs sm:text-sm text-[#4A423B] font-medium mt-1">
                 Real residential transformations &amp; complete home setup across Delhi NCR
               </p>
             </div>
             <div className="flex gap-2">
               <button
                 onClick={() => filmStripRef.current?.scrollBy({ left: -220, behavior: 'smooth' })}
-                className="w-8 h-8 rounded-full border border-white/20 bg-white/10 hover:bg-white/25 hover:border-[#DFBA73] flex items-center justify-center text-white hover:text-[#DFBA73] transition-all text-xs cursor-pointer shadow-sm backdrop-blur-md"
+                className="w-8 h-8 rounded-full border border-[#1C1917]/15 bg-white hover:bg-[#FAF8F5] hover:border-[#C5A880] flex items-center justify-center text-[#1C1917] hover:text-[#9A7842] transition-all text-xs cursor-pointer shadow-xs"
                 aria-label="Scroll Lookbook Left"
               >
                 ←
               </button>
               <button
                 onClick={() => filmStripRef.current?.scrollBy({ left: 220, behavior: 'smooth' })}
-                className="w-8 h-8 rounded-full border border-white/20 bg-white/10 hover:bg-white/25 hover:border-[#DFBA73] flex items-center justify-center text-white hover:text-[#DFBA73] transition-all text-xs cursor-pointer shadow-sm backdrop-blur-md"
+                className="w-8 h-8 rounded-full border border-[#1C1917]/15 bg-white hover:bg-[#FAF8F5] hover:border-[#C5A880] flex items-center justify-center text-[#1C1917] hover:text-[#9A7842] transition-all text-xs cursor-pointer shadow-xs"
                 aria-label="Scroll Lookbook Right"
               >
                 →

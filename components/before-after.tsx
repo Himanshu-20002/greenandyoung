@@ -311,11 +311,15 @@ export function BeforeAfter({ initialImages }: { initialImages?: any[] } = {}) {
     <section
       ref={sectionRef}
       id="transformations"
-      className="relative w-full py-16 sm:py-24 md:py-28 bg-[#FAF8F5] overflow-hidden select-none"
+      className="relative z-10 w-full py-16 sm:py-24 md:py-28 bg-[#FAF8F5] rounded-t-[28px] sm:rounded-t-[44px] border-t border-[#E7E3DC] shadow-[0_-18px_45px_-12px_rgba(28,25,23,0.12)] overflow-hidden select-none"
     >
-      {/* Background Soft Glow (Optimized blur radius) */}
+      {/* Background Soft Glow (Zero-GPU-Blur radial gradient for locked 120 FPS) */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#C5A880]/15 rounded-full blur-[90px] transform-gpu"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(197,168,128,0.16) 0%, transparent 70%)',
+        }}
         aria-hidden="true"
       />
 
@@ -396,22 +400,41 @@ export function BeforeAfter({ initialImages }: { initialImages?: any[] } = {}) {
                     className="object-cover object-center transform-gpu pointer-events-none select-none"
                   />
 
-                  {/* Badge Tag: Lightweight, high-performance styling without expensive backdrop blur */}
-                  {slide.isAfter ? (
-                    <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-6 z-10 pointer-events-none select-none transition-all duration-300 ease-out">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-[#1C1917]/90 text-[#D8BC95] border border-[#C5A880]/50 shadow-md">
-                        <span className="w-2 h-2 rounded-full bg-[#C5A880] animate-pulse" />
-                        {slide.label}
+                  {/* Minimal Apple-Style Transparent Editorial Label (Bottom-Center, wipes pixel-for-pixel across the golden beam) */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-28 sm:h-32 z-10 flex items-end justify-center pb-5 sm:pb-7 pointer-events-none select-none px-4"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(16,14,12,0.48) 0%, rgba(16,14,12,0.16) 52%, transparent 100%)',
+                    }}
+                  >
+                    <div className="inline-flex items-baseline gap-2.5 sm:gap-3.5">
+                      <span
+                        className={`text-lg sm:text-2xl md:text-[28px] font-sans font-bold uppercase tracking-[0.26em] leading-none ${slide.isAfter ? 'text-white' : 'text-white/85'
+                          }`}
+                        style={{
+                          textShadow: '0 2px 14px rgba(0,0,0,0.38)',
+                        }}
+                      >
+                        {slide.isAfter ? 'AFTER' : 'BEFORE'}
+                      </span>
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full self-center ${slide.isAfter
+                          ? 'bg-[#DFBA73] shadow-[0_0_8px_rgba(223,186,115,0.85)]'
+                          : 'bg-white/55'
+                          }`}
+                      />
+                      <span
+                        className={`text-xs sm:text-sm md:text-base font-serif italic tracking-wide leading-none ${slide.isAfter ? 'text-[#F5E6C8]' : 'text-white/75'
+                          }`}
+                        style={{
+                          textShadow: '0 2px 12px rgba(0,0,0,0.42)',
+                        }}
+                      >
+                        {slide.isAfter ? 'Finished Sanctuary' : 'Bare Shell Space'}
                       </span>
                     </div>
-                  ) : (
-                    <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 z-10 pointer-events-none select-none transition-all duration-300 ease-out">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-black/85 text-white/95 border border-white/20 shadow-md">
-                        <span className="w-2 h-2 rounded-full bg-neutral-400" />
-                        {slide.label}
-                      </span>
-                    </div>
-                  )}
+                  </div>
                 </div>
               )
             })}

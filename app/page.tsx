@@ -6,7 +6,6 @@ import {
 import dynamicImport from 'next/dynamic'
 import { Header } from '@/components/header'
 import { Hero } from '@/components/hero'
-import { HeroAppleScroll } from '@/components/hero-apple-scroll'
 import { EngineeredServices } from '@/components/engineered-services'
 import { Services } from '@/components/services'
 import { ClientQuote } from '@/components/client-quote'
@@ -39,25 +38,19 @@ const WallOfFame = dynamicImport(() => import('@/components/wall-of-fame').then(
   ssr: true,
   loading: () => <div className="h-96 animate-pulse bg-card/10 rounded-[32px] my-10" />
 })
-const LatestTrends = dynamicImport(() => import('@/components/latest-trends').then(mod => mod.LatestTrends), {
-  ssr: true,
-  loading: () => <div className="h-96 animate-pulse bg-card/10 rounded-[32px] my-10" />
-})
 const FilmStrip = dynamicImport(() => import('@/components/film-strip').then(mod => mod.FilmStrip), {
   ssr: true,
   loading: () => <div className="h-16 animate-pulse bg-card/10 my-2" />
 })
-const PhotoFilmStrip = dynamicImport(() => import('@/components/photo-film-strip').then(mod => mod.PhotoFilmStrip), {
+const LinkSlider = dynamicImport(() => import('@/components/linkslider').then(mod => mod.LinkSlider), {
   ssr: true,
-  loading: () => <div className="h-64 animate-pulse bg-card/10 rounded-[32px] my-4" />
+  loading: () => <div className="h-[56dvh] min-h-[420px] lg:h-[88vh] animate-pulse bg-[#0B0D0C]" />
 })
 const Footer = dynamicImport(() => import('@/components/footer').then(mod => mod.Footer), { ssr: true })
 
 export const revalidate = 60
 
-export default async function Page({ searchParams }: { searchParams?: Promise<{ hero?: string }> }) {
-  const resolvedSearchParams = searchParams ? await searchParams : undefined
-  const showClassicHero = resolvedSearchParams?.hero === 'classic'
+export default async function Page() {
   let plainSlides: any[] = []
   let plainGalleryImages: any[] = [
     {
@@ -139,9 +132,9 @@ export default async function Page({ searchParams }: { searchParams?: Promise<{ 
       <ErrorBoundary>
         <Header />
       </ErrorBoundary>
-      {/* <ErrorBoundary>
-        {showClassicHero ? <Hero slides={plainSlides} /> : <HeroAppleScroll slides={plainSlides} />}
-      </ErrorBoundary> */}
+      <ErrorBoundary>
+        <Hero slides={plainSlides} />
+      </ErrorBoundary>
       <div className="section-render-optimize">
         <ErrorBoundary>
           <EngineeredServices />
@@ -166,38 +159,25 @@ export default async function Page({ searchParams }: { searchParams?: Promise<{ 
           <BrandShowcase />
         </ErrorBoundary>
       </div>
-      <div className="section-render-optimize">
-        <ErrorBoundary>
-          <Reviews />
-        </ErrorBoundary>
-      </div>
+      <ErrorBoundary>
+        <Reviews />
+      </ErrorBoundary>
 
-      <div className="section-render-optimize">
+      {/* Solid z-10 curtain wrapper guarantees Reviews (z-0) never bleeds through BeforeAfter or LinkSlider */}
+      <div className="relative z-10 bg-[#FAF8F5] rounded-t-[28px] sm:rounded-t-[44px]">
         <ErrorBoundary>
           <BeforeAfter initialImages={plainBeforeAfterImages} />
         </ErrorBoundary>
-      </div>
-      <div className="section-render-optimize">
         <ErrorBoundary>
-          <PhotoFilmStrip />
+          <LinkSlider />
         </ErrorBoundary>
       </div>
-      <div className="section-render-optimize">
-        <ErrorBoundary>
-          <ClientQuote />
-        </ErrorBoundary>
-      </div>
-      <div className="section-render-optimize">
-        <ErrorBoundary>
-          <WallOfFame />
-        </ErrorBoundary>
-      </div>
-
-      <div className="section-render-optimize">
-        <ErrorBoundary>
-          <LatestTrends />
-        </ErrorBoundary>
-      </div>
+      <ErrorBoundary>
+        <ClientQuote />
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <WallOfFame />
+      </ErrorBoundary>
 
       <div className="section-render-optimize">
         <ErrorBoundary>
