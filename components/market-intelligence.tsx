@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,6 +15,14 @@ import {
 } from '@/lib/market-intelligence-data'
 
 export function MarketIntelligence() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const reducedMotion = useReducedMotion() ?? false
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const lightX = useTransform(scrollYProgress, [0, 1], ['-35%', '115%'])
+
   const [selectedCategory, setSelectedCategory] = useState<string>('All Insights')
   const scrollRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
@@ -82,23 +91,30 @@ export function MarketIntelligence() {
 
   return (
     <section
+      ref={sectionRef}
       id="market-intelligence"
       className="relative w-full py-14 sm:py-18 md:py-24 overflow-hidden select-none bg-[#F1E9E2] border-t border-[#E3D8CE] text-[#1C1917]"
+      style={{ contain: 'layout style paint' }}
     >
-      {/* Diagonal Parisian Atelier Sunbeams + Seamless Bottom Fade to Ivory-White (#FAF8F5) */}
+      {/* Scroll-Driven Diagonal Parisian Atelier Sunbeams + Seamless Bottom Fade to Ivory-White (#FAF8F5) */}
       <div
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         aria-hidden="true"
       >
-        <div className="absolute -top-32 left-[18%] w-[62vw] min-w-[420px] max-w-[820px] h-[175%]">
-          <div
-            className="w-full h-full -skew-x-[34deg]"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(255,253,249,0) 0%, rgba(255,253,249,0.46) 13%, rgba(255,253,249,0.12) 20%, rgba(255,253,249,0.68) 41%, rgba(255,253,249,0.18) 59%, rgba(255,253,249,0.44) 70%, rgba(255,253,249,0) 86%)',
-            }}
-          />
-        </div>
+        {!reducedMotion && (
+          <motion.div
+            style={{ x: lightX }}
+            className="absolute -top-32 left-0 w-[62vw] min-w-[420px] max-w-[820px] h-[175%] will-change-transform"
+          >
+            <div
+              className="w-full h-full -skew-x-[34deg]"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(255,253,249,0) 0%, rgba(255,253,249,0.46) 13%, rgba(255,253,249,0.12) 20%, rgba(255,253,249,0.68) 41%, rgba(255,253,249,0.18) 59%, rgba(255,253,249,0.44) 70%, rgba(255,253,249,0) 86%)',
+              }}
+            />
+          </motion.div>
+        )}
         <div
           className="absolute inset-0"
           style={{

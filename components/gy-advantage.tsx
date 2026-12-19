@@ -2,47 +2,62 @@
 
 import React, { useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { Clock, Layers, IndianRupee, ShieldCheck, ArrowUpRight } from 'lucide-react'
+import { Clock, Layers, IndianRupee, ShieldCheck } from 'lucide-react'
 
 interface AdvantageCard {
   number: string
+  metric: string
+  metricUnit: string
   tag: string
   title: string
   description: string
+  spec: string
   icon: React.ComponentType<{ className?: string }>
 }
 
 const ADVANTAGE_CARDS: AdvantageCard[] = [
   {
     number: '01',
-    tag: '45-DAY HANDOVER',
+    metric: '45',
+    metricUnit: 'DAYS',
+    tag: 'TIMELINE GUARANTEE',
     title: 'Precision Execution',
     description:
-      'We hand over your space well before the agreed deadline. Zero last-minute scrambles, total peace of mind.',
+      'Handed over ahead of schedule through parallel factory fabrication and site scheduling—zero last-minute scrambles.',
+    spec: 'Milestone-Locked',
     icon: Clock,
   },
   {
     number: '02',
+    metric: '0.5',
+    metricUnit: 'MM',
     tag: 'GERMAN CNC & BLUM',
     title: 'Engineering Aesthetics',
     description:
-      'Meticulously engineered for real-world functionality, German factory joinery, and striking spatial aesthetics.',
+      'Cleanroom factory joinery, PUR laser edge-banding, and Austrian motion hardware built for enduring luxury.',
+    spec: '10-Yr Warranty',
     icon: Layers,
   },
   {
     number: '03',
+    metric: '100',
+    metricUnit: '%',
     tag: 'FIXED-PRICE BOQ',
     title: 'Zero Hidden Costs',
     description:
-      'Transparent, bottom-line pricing. No post-handover surprise invoices or hidden service fees. Complete milestone visibility.',
+      'Line-by-line transparent pricing locked before execution begins. No surprise invoices or post-handover escalations.',
+    spec: 'Audited Billing',
     icon: IndianRupee,
   },
   {
     number: '04',
+    metric: '24/7',
+    metricUnit: 'LIVE',
     tag: 'DEDICATED SITE LEAD',
     title: 'Dedicated Guardians',
     description:
-      'A single, reliable touchpoint. Dedicated project engineers continuously on-site from day one to final handover.',
+      'One senior project engineer on-site from bare shell to final styling, backed by daily progress transparency.',
+    spec: '150-Point Audit',
     icon: ShieldCheck,
   },
 ]
@@ -68,7 +83,7 @@ export function GyAdvantage({ className = '' }: { className?: string }) {
 
       <div className="relative w-full px-4 sm:px-8 lg:px-30">
         {/* Top Header Row — Title & Description Sitting Side-by-Side on the Left */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-start gap-4 sm:gap-8 lg:gap-12 mb-6 sm:mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-start gap-4 sm:gap-8 lg:gap-12 mb-6 sm:mb-14 lg:mb-20">
           {/* Left: Eyebrow + Masked Line-by-Line Editorial Serif Reveal */}
           <div className="space-y-3">
             <motion.div
@@ -137,8 +152,8 @@ export function GyAdvantage({ className = '' }: { className?: string }) {
           </div>
         </div>
 
-        {/* 4 Architectural Cards Grid — Compact, Centered & Staggered Reveal */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 max-w-[1180px] mx-auto">
+        {/* 4 Bespoke Architectural Specification Plaques — Compact, Centered & Staggered Reveal */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 max-w-[1180px] mx-auto">
           {ADVANTAGE_CARDS.map((card, idx) => {
             const Icon = card.icon
             const isActive = activeCard === idx
@@ -173,14 +188,65 @@ export function GyAdvantage({ className = '' }: { className?: string }) {
                       setActiveCard((prev) => (prev === idx ? null : idx))
                     }
                   }}
-                  className={`group relative h-full rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-7 flex flex-col justify-between min-h-0 lg:min-h-[280px] overflow-hidden cursor-pointer touch-manipulation select-none transition-[translate,scale,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                  className={`group relative h-full rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-0 lg:min-h-[305px] overflow-hidden cursor-pointer touch-manipulation select-none bg-gradient-to-b from-[#F7F2EA] via-[#F4EDE3] to-[#EFE7DC] ring-1 ring-inset ring-white/75 transition-[translate,scale,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
                     isActive
-                      ? 'bg-white border border-[#C5A880]/75 shadow-[0_18px_42px_-14px_rgba(140,109,63,0.22)] -translate-y-1'
-                      : 'bg-white/95 border border-[#E7E2D8] shadow-[0_4px_20px_-8px_rgba(28,25,23,0.05)] lg:hover:border-[#C5A880]/65 lg:hover:bg-white lg:hover:shadow-[0_18px_42px_-14px_rgba(140,109,63,0.18)] lg:hover:-translate-y-1'
+                      ? 'border border-[#C5A880]/85 shadow-[0_22px_48px_-14px_rgba(140,109,63,0.24)] -translate-y-1.5'
+                      : 'border border-[#E5DDD1] shadow-[0_6px_24px_-10px_rgba(28,25,23,0.06)] lg:hover:border-[#C5A880]/80 lg:hover:shadow-[0_22px_48px_-14px_rgba(140,109,63,0.22)] lg:hover:-translate-y-1.5'
                   }`}
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
-                  {/* Animated Top Brass Hairline Bar */}
+                  {/* Subtle Fluted Architectural Panelling Texture in Upper-Right Corner */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 right-0 w-36 h-28 transition-opacity duration-500 ${
+                      isActive ? 'opacity-85' : 'opacity-45 lg:group-hover:opacity-85'
+                    }`}
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(90deg, rgba(197,168,128,0.14) 0px, rgba(197,168,128,0.14) 1px, transparent 1px, transparent 10px)',
+                      maskImage: 'radial-gradient(ellipse at top right, black 10%, transparent 72%)',
+                      WebkitMaskImage:
+                        'radial-gradient(ellipse at top right, black 10%, transparent 72%)',
+                    }}
+                  />
+
+                  {/* Warm Champagne Ambient Bloom on Hover / Tap */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
+                    }`}
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(223,186,115,0.22) 0%, rgba(223,186,115,0) 70%)',
+                    }}
+                  />
+
+                  {/* Lightweight Diagonal Pure-White Sunlit Ray Beam (Zero dark tint, zero blur) */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-12 -bottom-12 left-[6%] w-[62%] -skew-x-[28deg] transition-[translate,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'opacity-100 translate-x-5'
+                        : 'opacity-85 lg:group-hover:opacity-100 lg:group-hover:translate-x-5'
+                    }`}
+                    style={{
+                      background:
+                        'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 18%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.82) 52%, rgba(255,255,255,0.22) 68%, rgba(255,255,255,0.5) 80%, rgba(255,255,255,0) 100%)',
+                    }}
+                  />
+
+                  {/* Diagonal Specular Sheen Sweep on Hover / Tap */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent transition-[translate,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'translate-x-[360%] opacity-100'
+                        : 'translate-x-0 opacity-0 lg:group-hover:translate-x-[360%] lg:group-hover:opacity-100'
+                    }`}
+                  />
+
+                  {/* Animated Top Antique-Brass Hairline Bar */}
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#DFBA73] via-[#B59250] to-[#DFBA73] origin-left transition-[scale,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -188,59 +254,72 @@ export function GyAdvantage({ className = '' }: { className?: string }) {
                     }`}
                   />
 
-                  {/* Top Row: Icon Badge + Editorial Serif Index */}
-                  <div className="flex items-center sm:items-start justify-between gap-4">
-                    <div
-                      className={`relative w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl overflow-hidden flex items-center justify-center bg-[#FAF6EE] border transition-[scale,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isActive
-                          ? 'border-[#B59250] shadow-[0_6px_18px_rgba(181,146,80,0.28)] scale-105'
-                          : 'border-[#E7DEC9] lg:group-hover:border-[#B59250] lg:group-hover:shadow-[0_6px_18px_rgba(181,146,80,0.28)] lg:group-hover:scale-105'
-                      }`}
-                    >
-                      {/* Smoothly crossfaded gold gradient layer (avoids abrupt bg-color -> gradient snap) */}
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-[#DFBA73] to-[#B59250] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
-                        }`}
-                      />
-                      <Icon
-                        className={`relative z-10 w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[1.9] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  {/* TOP BAND: Tactile Icon Medallion + Monumental Editorial Metric */}
+                  <div className="relative z-10 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      {/* Double-Ringed Champagne Icon Medallion */}
+                      <div
+                        className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden flex items-center justify-center bg-[#FAF6EE] border transition-[scale,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isActive
-                            ? 'text-[#1C1917]'
-                            : 'text-[#8C6D3F] lg:group-hover:text-[#1C1917]'
+                            ? 'border-[#B59250] shadow-[0_8px_20px_-4px_rgba(181,146,80,0.38)] scale-105'
+                            : 'border-[#E5DAC6] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] lg:group-hover:border-[#B59250] lg:group-hover:shadow-[0_8px_20px_-4px_rgba(181,146,80,0.36)] lg:group-hover:scale-105'
                         }`}
-                      />
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-[#DFBA73] to-[#B59250] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isActive ? 'opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
+                          }`}
+                        />
+                        <Icon
+                          className={`relative z-10 w-4 h-4 sm:w-[18px] sm:h-[18px] stroke-[1.9] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isActive
+                              ? 'text-[#1C1917]'
+                              : 'text-[#8C6D3F] lg:group-hover:text-[#1C1917]'
+                          }`}
+                        />
+                      </div>
+
+                      {/* Pillar Index Stamp */}
+                      <div className="flex flex-col">
+                        <span className="text-[8.5px] font-mono uppercase tracking-[0.24em] text-[#9A7842]/80">
+                          Pillar
+                        </span>
+                        <span
+                          className={`text-sm font-serif font-medium leading-none transition-colors duration-500 ${
+                            isActive ? 'text-[#8C6D3F]' : 'text-[#1C1917]/75 lg:group-hover:text-[#8C6D3F]'
+                          }`}
+                        >
+                          {card.number}
+                        </span>
+                      </div>
                     </div>
 
-                    <span
-                      className={`text-2xl sm:text-4xl font-serif font-light tracking-tight leading-none select-none transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isActive
-                          ? 'text-[#B59250]'
-                          : 'text-[#DDD4C5] lg:group-hover:text-[#B59250]'
-                      }`}
-                    >
-                      {card.number}
-                    </span>
+                    {/* Monumental Proof Metric */}
+                    <div className="text-right">
+                      <div className="inline-flex items-baseline gap-0.5">
+                        <span
+                          className={`text-2xl sm:text-[28px] font-serif font-light tracking-tight leading-none transition-colors duration-500 ${
+                            isActive ? 'text-[#8C6D3F]' : 'text-[#1C1917] lg:group-hover:text-[#8C6D3F]'
+                          }`}
+                        >
+                          {card.metric}
+                        </span>
+                        <span className="text-[9px] font-mono font-bold tracking-[0.16em] text-[#B59250] uppercase">
+                          {card.metricUnit}
+                        </span>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Bottom Content: Micro-Tag Divider + Title + Description */}
-                  <div className="mt-3.5 pt-3 sm:mt-6 sm:pt-4 lg:mt-8 lg:pt-5 border-t border-[#EFEAE1]">
-                    <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2">
-                      <span className="text-[9px] sm:text-[9.5px] font-mono font-semibold tracking-[0.2em] uppercase text-[#9A7842]">
-                        {card.tag}
-                      </span>
-                      <ArrowUpRight
-                        className={`w-3.5 h-3.5 transition-[translate,opacity,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive
-                            ? 'text-[#B59250] opacity-100 translate-x-0 translate-y-0'
-                            : 'text-[#C5A880] opacity-0 -translate-x-1 translate-y-1 lg:group-hover:opacity-100 lg:group-hover:translate-x-0 lg:group-hover:translate-y-0'
-                        }`}
-                      />
-                    </div>
+                  {/* MIDDLE & BOTTOM: Hairline Divider + Editorial Copy + Spec Footer */}
+                  <div className="relative z-10 mt-4 pt-3.5 sm:mt-6 sm:pt-4 lg:mt-7 lg:pt-5 border-t border-[#E8E0D4]">
+                    <span className="block text-[9px] font-mono font-semibold tracking-[0.22em] uppercase text-[#9A7842] mb-1.5">
+                      {card.tag}
+                    </span>
 
                     <h3
-                      className={`text-base sm:text-[21px] font-serif font-medium tracking-[-0.01em] leading-snug mb-1 sm:mb-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`text-lg sm:text-[21px] font-serif font-medium tracking-[-0.01em] leading-snug mb-1.5 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isActive
                           ? 'text-[#8C6D3F]'
                           : 'text-[#1C1917] lg:group-hover:text-[#8C6D3F]'
@@ -252,6 +331,18 @@ export function GyAdvantage({ className = '' }: { className?: string }) {
                     <p className="text-[#57534E] text-xs sm:text-[13px] leading-relaxed">
                       {card.description}
                     </p>
+
+                    {/* Architectural Spec Footer Rail */}
+                    <div className="mt-3.5 pt-2.5 border-t border-[#EFE8DC] flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[9.5px] font-mono uppercase tracking-[0.16em] text-[#78716C]">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full transition-colors duration-500 ${
+                            isActive ? 'bg-[#B59250]' : 'bg-[#D6C6AD] lg:group-hover:bg-[#B59250]'
+                          }`}
+                        />
+                        {card.spec}
+                      </span>
+                    </div>
                   </div>
                 </article>
               </motion.div>

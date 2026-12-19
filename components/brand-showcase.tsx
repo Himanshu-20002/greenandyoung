@@ -471,7 +471,7 @@ export function BrandShowcase({ collections = DEFAULT_BRAND_COLLECTIONS }: Brand
         </div>
       )}
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-30">
         {/* Asymmetric Parisian Editorial Header (Instant render, zero scroll-delay wait) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-12 mb-14 sm:mb-18 md:mb-20">
           <h2 className="text-4xl sm:text-5xl md:text-[56px] font-serif font-light text-[#1C1917] leading-[1.06] tracking-[-0.02em]">
@@ -517,7 +517,7 @@ export function BrandShowcase({ collections = DEFAULT_BRAND_COLLECTIONS }: Brand
         </div>
 
         {/* 2x5 Monochrome Ink-Black Brand Field (Single lightweight fade on switch, 0 per-item motion overhead) */}
-        <div className="min-h-[340px] sm:min-h-[320px] flex items-center">
+        <div className="min-h-[340px] sm:min-h-[320px] flex items-center max-w-6xl mx-auto">
           <motion.div
             key={currentCollection.id}
             initial={reducedMotion ? false : { opacity: 0 }}

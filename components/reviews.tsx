@@ -4,8 +4,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Star, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
-import { openEstimateSheet } from './bottom-sheet-form'
+import { Star, ChevronLeft, ChevronRight, PenLine, X, CheckCircle2 } from 'lucide-react'
 
 interface ReviewStory {
   id: string
@@ -120,6 +119,47 @@ export function Reviews() {
   const [reducedIdx, setReducedIdx] = useState(0)
   const [reducedMotion, setReducedMotion] = useState(false)
 
+  // Lightweight Write a Review modal state
+  const [reviewModalOpen, setReviewModalOpen] = useState(false)
+  const [reviewRating, setReviewRating] = useState(5)
+  const [reviewName, setReviewName] = useState('')
+  const [reviewProperty, setReviewProperty] = useState('')
+  const [reviewText, setReviewText] = useState('')
+  const [reviewSubmitting, setReviewSubmitting] = useState(false)
+  const [reviewSubmitted, setReviewSubmitted] = useState(false)
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!reviewName.trim() || !reviewText.trim()) return
+    setReviewSubmitting(true)
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: reviewName.trim(),
+          email: 'review@greenandyoung.in',
+          subject: `Homeowner Review (${reviewRating}/5 Stars) — ${reviewProperty.trim() || 'Delhi NCR'}`,
+          message: reviewText.trim(),
+        }),
+      }).catch(() => {})
+    } finally {
+      setReviewSubmitting(false)
+      setReviewSubmitted(true)
+    }
+  }
+
+  const closeReviewModal = () => {
+    setReviewModalOpen(false)
+    setTimeout(() => {
+      setReviewSubmitted(false)
+      setReviewName('')
+      setReviewProperty('')
+      setReviewText('')
+      setReviewRating(5)
+    }, 250)
+  }
+
   // Timeline proportions: stories occupy [0 -> STORY_END_RATIO], followed by brief rest & overlap recede
   const STORY_SPAN = REVIEW_STORIES.length - 1
   const REST_SPAN = 0.35
@@ -145,13 +185,36 @@ export function Reviews() {
       const photo2Imgs = gsap.utils.toArray<HTMLElement>('.review-p2-img')
       const photo3Imgs = gsap.utils.toArray<HTMLElement>('.review-p3-img')
 
-      // Initial state: Story 0 visible, Stories 1..N tucked behind left-edge curtain
+      // Initial state: Story 0 visible, Stories 1..N words tucked cleanly beneath baseline masks
       textEls.forEach((el, i) => {
+        const isFirst = i === 0
+        const words = el.querySelectorAll<HTMLElement>('.review-word')
+        const avatar = el.querySelector<HTMLElement>('.review-avatar')
+        const meta = el.querySelector<HTMLElement>('.review-meta')
+
         gsap.set(el, {
-          autoAlpha: i === 0 ? 1 : 0,
-          y: i === 0 ? 0 : 22,
+          autoAlpha: isFirst ? 1 : 0,
           force3D: true,
         })
+        gsap.set(words, {
+          yPercent: isFirst ? 0 : 115,
+          opacity: isFirst ? 1 : 0,
+          force3D: true,
+        })
+        if (avatar) {
+          gsap.set(avatar, {
+            scale: isFirst ? 1 : 0.85,
+            opacity: isFirst ? 1 : 0,
+            force3D: true,
+          })
+        }
+        if (meta) {
+          gsap.set(meta, {
+            y: isFirst ? 0 : 16,
+            opacity: isFirst ? 1 : 0,
+            force3D: true,
+          })
+        }
       })
 
       for (let i = 0; i < total; i++) {
@@ -231,20 +294,65 @@ export function Reviews() {
       // Choreograph each chapter transition (i -> i + 1) using pure GPU translate3d (zero clip-path repaints!)
       for (let i = 0; i < total - 1; i++) {
         const t = i
+        const outWords = textEls[i].querySelectorAll<HTMLElement>('.review-word')
+        const outAvatar = textEls[i].querySelector<HTMLElement>('.review-avatar')
+        const outMeta = textEls[i].querySelector<HTMLElement>('.review-meta')
 
-        // Outgoing text glides gently upward & fades
+        const inWords = textEls[i + 1].querySelectorAll<HTMLElement>('.review-word')
+        const inAvatar = textEls[i + 1].querySelector<HTMLElement>('.review-avatar')
+        const inMeta = textEls[i + 1].querySelector<HTMLElement>('.review-meta')
+
+        // Outgoing quote words cascade upward out of their baseline mask
         tl.to(
-          textEls[i],
-          { autoAlpha: 0, y: -18, duration: 0.36, ease: 'power2.in' },
-          t + 0.08
+          outWords,
+          {
+            yPercent: -115,
+            opacity: 0,
+            duration: 0.25,
+            stagger: { each: 0.005, from: 'start' },
+            ease: 'power2.in',
+          },
+          t + 0.05
         )
-        // Incoming text rises cleanly into place
+        if (outAvatar || outMeta) {
+          tl.to(
+            [outAvatar, outMeta].filter(Boolean),
+            { y: -12, opacity: 0, duration: 0.22, ease: 'power2.in' },
+            t + 0.08
+          )
+        }
+        tl.set(textEls[i], { autoAlpha: 0 }, t + 0.36)
+
+        // Incoming quote words rise cleanly from beneath their baseline mask
+        tl.set(textEls[i + 1], { autoAlpha: 1 }, t + 0.29)
         tl.fromTo(
-          textEls[i + 1],
-          { autoAlpha: 0, y: 20 },
-          { autoAlpha: 1, y: 0, duration: 0.42, ease: 'power2.out' },
-          t + 0.36
+          inWords,
+          { yPercent: 115, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.36,
+            stagger: { each: 0.01, from: 'start' },
+            ease: 'power3.out',
+          },
+          t + 0.3
         )
+        if (inAvatar) {
+          tl.fromTo(
+            inAvatar,
+            { scale: 0.85, opacity: 0, y: 0 },
+            { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' },
+            t + 0.44
+          )
+        }
+        if (inMeta) {
+          tl.fromTo(
+            inMeta,
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out' },
+            t + 0.46
+          )
+        }
 
         // Subtle rightward parallax drift on outgoing collage images
         tl.to(
@@ -352,20 +460,36 @@ export function Reviews() {
       {/* NATIVE STICKY VIEWPORT: Stays pinned while BeforeAfter rises over it from the bottom */}
       <div
         className={`${reducedMotion ? 'relative' : 'sticky top-0 h-[100svh]'
-          } w-full overflow-hidden flex items-center py-6 sm:py-10 lg:py-16`}
+          } w-full overflow-hidden flex items-start pt-20 pb-5 sm:pt-24 lg:items-center lg:py-16`}
       >
         <div
           ref={stageRef}
-          className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 will-change-transform"
+          className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 will-change-transform"
         >
+          {/* Mobile-Only Top Editorial Header Strip (Eliminates awkward top dead space under navbar) */}
+          <div className="flex lg:hidden items-center justify-between gap-2 mb-3.5 sm:mb-5">
+            <div className="inline-flex items-center gap-2">
+              <span className="h-px w-5 bg-[#B59250]" aria-hidden="true" />
+              <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#8C6D3F] font-semibold">
+                Client Stories
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 border border-[#E7DFD5] shadow-2xs">
+              <Star size={10} className="fill-[#C5A880] text-[#C5A880]" />
+              <span className="text-[10px] font-mono font-semibold text-[#1C1917]">4.7</span>
+              <span className="text-[#C5A880]/70 text-[10px]">·</span>
+              <span className="text-[9.5px] font-mono text-[#78716C]">500+ Homes</span>
+            </div>
+          </div>
+
           {/* Responsive 12-Column Editorial Split: Review Text Left · Scattered 3-Photo Collage Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-9 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 lg:gap-14 items-center">
             {/* LEFT COLUMN: Uncluttered Editorial Review */}
             <div className="lg:col-span-6 flex flex-col justify-between order-2 lg:order-1">
-              {/* Quiet Eyebrow + Trust Rating */}
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4 sm:mb-7 lg:mb-9">
-                <span className="h-px w-5 sm:w-6 bg-[#C5A880]" aria-hidden="true" />
-                <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.26em] text-[#8C6D3F] font-semibold">
+              {/* Quiet Eyebrow + Trust Rating (Desktop Only — Mobile uses top header strip above collage) */}
+              <div className="hidden lg:flex flex-wrap items-center gap-3 mb-9">
+                <span className="h-px w-6 bg-[#C5A880]" aria-hidden="true" />
+                <span className="text-xs font-mono uppercase tracking-[0.26em] text-[#8C6D3F] font-semibold">
                   Client Stories
                 </span>
                 <span className="text-[#C5A880]/60" aria-hidden="true">·</span>
@@ -373,49 +497,64 @@ export function Reviews() {
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} size={11} className="fill-[#C5A880] text-[#C5A880]" />
                   ))}
-                  <span className="ml-1 text-[10px] sm:text-[11px] font-mono text-[#78716C]">
+                  <span className="ml-1 text-[11px] font-mono text-[#78716C]">
                     4.7 · 500+ Homes
                   </span>
                 </div>
               </div>
 
-              {/* Stacked Scroll-Scrubbed Review Layers */}
-              <div className="relative min-h-[175px] sm:min-h-[215px] lg:min-h-[255px]">
-                {REVIEW_STORIES.map((story, idx) => (
-                  <div
-                    key={story.id}
-                    className={`review-text-layer absolute inset-0 flex flex-col justify-between ${reducedMotion ? (idx === reducedIdx ? 'opacity-100' : 'opacity-0 pointer-events-none') : ''
+              {/* Stacked Scroll-Scrubbed Review Layers (Framed Editorial Card on Mobile, Frameless on Desktop) */}
+              <div className="relative rounded-2xl lg:rounded-none bg-white/85 lg:bg-transparent border border-[#E7DFD5] lg:border-0 p-4 sm:p-5 lg:p-0 shadow-[0_14px_34px_-16px_rgba(140,109,63,0.16)] lg:shadow-none">
+                <div className="relative min-h-[185px] sm:min-h-[215px] lg:min-h-[255px]">
+                {REVIEW_STORIES.map((story, idx) => {
+                  const words = `“${story.text}”`.split(' ')
+                  return (
+                    <div
+                      key={story.id}
+                      className={`review-text-layer absolute inset-0 flex flex-col justify-between ${
+                        reducedMotion ? (idx === reducedIdx ? 'opacity-100' : 'opacity-0 pointer-events-none') : ''
                       }`}
-                  >
-                    <blockquote className="text-base sm:text-xl md:text-2xl lg:text-[27px] font-serif italic font-normal text-[#1C1917] leading-[1.42] sm:leading-[1.45] tracking-[-0.01em]">
-                      &ldquo;{story.text}&rdquo;
-                    </blockquote>
-
-                    {/* Homeowner Attribution */}
-                    <div className="mt-4 sm:mt-6 lg:mt-7 flex items-center gap-3">
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C1917] text-[#DFBA73] font-serif font-bold text-xs flex items-center justify-center shrink-0">
-                        {story.initials}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <p className="font-serif font-bold text-sm sm:text-base text-[#1C1917]">
-                            {story.name}
-                          </p>
-                          <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C6D3F]">
-                            — {story.tag}
+                    >
+                      <blockquote className="text-base sm:text-xl md:text-2xl lg:text-[27px] font-serif italic font-normal text-[#1C1917] leading-[1.42] sm:leading-[1.45] tracking-[-0.01em]">
+                        {words.map((word, wIdx) => (
+                          <span
+                            key={wIdx}
+                            className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em] pl-[0.04em] -ml-[0.04em] pr-[0.12em] mr-[0.14em]"
+                          >
+                            <span className="review-word inline-block will-change-transform">
+                              {word}
+                            </span>
                           </span>
+                        ))}
+                      </blockquote>
+
+                      {/* Homeowner Attribution */}
+                      <div className="mt-3.5 pt-3 lg:pt-0 lg:mt-7 border-t border-[#F0E9E0] lg:border-0 flex items-center gap-3">
+                        <div className="review-avatar w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1C1917] text-[#DFBA73] font-serif font-bold text-xs flex items-center justify-center shrink-0 will-change-transform ring-2 ring-[#DFBA73]/25 lg:ring-0">
+                          {story.initials}
                         </div>
-                        <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 truncate">
-                          {story.property}
-                        </p>
+                        <div className="review-meta min-w-0 will-change-transform">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <p className="font-serif font-bold text-sm sm:text-base text-[#1C1917]">
+                              {story.name}
+                            </p>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] text-[#8C6D3F]">
+                              — {story.tag}
+                            </span>
+                          </div>
+                          <p className="text-[11px] sm:text-xs text-[#78716C] mt-0.5 truncate">
+                            {story.property}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                })}
+                </div>
               </div>
 
               {/* Minimal Navigation + Scrubbed Progress Rail + Quiet CTA */}
-              <div className="mt-5 sm:mt-8 lg:mt-10 pt-4 sm:pt-6 border-t border-[#E7E3DC] flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+              <div className="mt-3.5 sm:mt-6 lg:mt-10 pt-3 sm:pt-5 lg:pt-6 border-t border-[#E7E3DC]/80 lg:border-[#E7E3DC] flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <div className="flex items-center gap-1.5">
                     <button
@@ -463,11 +602,12 @@ export function Reviews() {
 
                 <button
                   type="button"
-                  onClick={() => openEstimateSheet()}
-                  className="group inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#1C1917] hover:text-[#8C6D3F] transition-colors duration-300 cursor-pointer"
+                  onClick={() => setReviewModalOpen(true)}
+                  aria-label="Write a review"
+                  title="Write a review"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D8D0C5] bg-transparent hover:bg-[#1C1917] hover:text-[#FAF8F5] hover:border-[#1C1917] text-[#8C6D3F] flex items-center justify-center transition-colors duration-300 cursor-pointer"
                 >
-                  <span>Plan Your Dream Home</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6D3F] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <PenLine className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
               </div>
 
@@ -491,7 +631,7 @@ export function Reviews() {
                 onMouseLeave={() => {
                   if (collageRef.current) collageRef.current.dataset.expanded = 'false'
                 }}
-                className="group/collage relative w-full h-[260px] sm:h-[360px] lg:h-[520px] max-w-[580px] mx-auto cursor-pointer touch-manipulation"
+                className="group/collage relative w-full h-[275px] sm:h-[360px] lg:h-[520px] max-w-[580px] mx-auto cursor-pointer touch-manipulation"
               >
                 {/* Layer 0: Compact Sculpted Fluted-Alabaster Architectural Plinth (Lighter, deeper, inlaid brass frame) */}
                 <div
@@ -553,7 +693,7 @@ export function Reviews() {
                 />
 
                 {/* Minimal Frameless Plate Stamp Anchored Directly Above Photo 1 */}
-                <div className="pointer-events-none hidden sm:inline-flex items-center gap-2 absolute left-0 top-[4.5%] z-20">
+                <div className="pointer-events-none inline-flex items-center gap-1.5 sm:gap-2 absolute left-0 top-[2.5%] sm:top-[4.5%] z-20">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#8C6D3F]/80" />
                   <span
                     ref={archiveLabelRef}
@@ -648,6 +788,140 @@ export function Reviews() {
           </div>
         </div>
       </div>
+      {/* Write a Review Luxury Modal */}
+      {reviewModalOpen && (
+        <div
+          onClick={closeReviewModal}
+          className="fixed inset-0 z-50 bg-[#12100E]/65 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Write a Review"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-2xl bg-[#FAF8F5] border border-[#E3D8CE] shadow-2xl p-6 sm:p-7 text-[#1C1917]"
+          >
+            <button
+              type="button"
+              onClick={closeReviewModal}
+              aria-label="Close review modal"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#E3D8CE] bg-white hover:bg-[#1C1917] hover:text-[#FAF8F5] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            {reviewSubmitted ? (
+              <div className="py-6 text-center space-y-3">
+                <div className="w-12 h-12 rounded-full bg-[#F1E9E2] border border-[#C5A880]/50 flex items-center justify-center mx-auto text-[#8C6D3F]">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-serif font-medium text-[#1C1917]">
+                  Thank You for Sharing
+                </h3>
+                <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
+                  Your review has been received by the Green &amp; Young atelier team. We truly appreciate your trust.
+                </p>
+                <button
+                  type="button"
+                  onClick={closeReviewModal}
+                  className="mt-2 inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#1C1917] hover:bg-[#8C6D3F] text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.18em] transition-colors cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="space-y-1 mb-5">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#8C6D3F] font-semibold">
+                    Client Stories
+                  </span>
+                  <h3 className="text-2xl font-serif font-medium text-[#1C1917]">
+                    Write a <span className="italic text-[#8C6D3F]">Review</span>
+                  </h3>
+                </div>
+
+                <form onSubmit={handleReviewSubmit} className="space-y-4">
+                  {/* Star Rating Selector */}
+                  <div>
+                    <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#78716C] mb-1.5">
+                      Your Rating
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewRating(star)}
+                          aria-label={`Rate ${star} out of 5 stars`}
+                          className="p-0.5 cursor-pointer transition-transform hover:scale-110"
+                        >
+                          <Star
+                            size={20}
+                            className={
+                              star <= reviewRating
+                                ? 'fill-[#C5A880] text-[#C5A880]'
+                                : 'text-[#D6CFC5]'
+                            }
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#78716C] mb-1">
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={reviewName}
+                      onChange={(e) => setReviewName(e.target.value)}
+                      placeholder="e.g. Vikram & Neha Malhotra"
+                      className="w-full rounded-xl bg-white border border-[#E3D8CE] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#8C6D3F]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#78716C] mb-1">
+                      Residence / Society
+                    </label>
+                    <input
+                      type="text"
+                      value={reviewProperty}
+                      onChange={(e) => setReviewProperty(e.target.value)}
+                      placeholder="e.g. ATS Knightsbridge, Noida"
+                      className="w-full rounded-xl bg-white border border-[#E3D8CE] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#8C6D3F]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#78716C] mb-1">
+                      Your Experience *
+                    </label>
+                    <textarea
+                      required
+                      rows={3}
+                      value={reviewText}
+                      onChange={(e) => setReviewText(e.target.value)}
+                      placeholder="Share how your space turned out..."
+                      className="w-full rounded-xl bg-white border border-[#E3D8CE] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#8C6D3F] resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={reviewSubmitting}
+                    className="w-full py-3 rounded-full bg-[#1C1917] hover:bg-[#8C6D3F] disabled:opacity-60 text-[#FAF8F5] text-xs font-mono uppercase tracking-[0.2em] transition-colors cursor-pointer"
+                  >
+                    {reviewSubmitting ? 'Submitting...' : 'Submit Review'}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

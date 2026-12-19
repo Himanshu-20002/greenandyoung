@@ -716,7 +716,7 @@ export function WallOfFame() {
       {/* =================================================================== */}
       {/* PINNED BACKGROUND LAYER (z-0: Behind both award photos & center text) */}
       {/* =================================================================== */}
-      <div className="pointer-events-none absolute inset-0 z-0">
+      <div className="hidden lg:block pointer-events-none absolute inset-0 z-0">
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
           {/* Scroll-Linked Concentric Energy Dome Network SVG (Anchored flush at top-0 — ZERO gap from ClientQuote line!) */}
           <motion.svg
@@ -726,7 +726,7 @@ export function WallOfFame() {
               visibility: reducedMotion ? 'hidden' : domeCanvasVisibility,
               transformOrigin: '50% 42%',
             }}
-            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-[310px] sm:w-[760px] sm:h-[430px] lg:w-[960px] lg:h-[540px] max-w-none will-change-[opacity,transform]"
+            className="hidden lg:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[960px] h-[540px] max-w-none will-change-[opacity,transform]"
             viewBox="0 0 960 520"
             fill="none"
             aria-hidden="true"
@@ -843,7 +843,7 @@ export function WallOfFame() {
           {!reducedMotion && (
             <motion.div
               style={{ opacity: kineticOpacity }}
-              className="pointer-events-none absolute inset-0 flex flex-col justify-between py-[14svh] overflow-hidden will-change-[opacity]"
+              className="hidden lg:flex pointer-events-none absolute inset-0 flex-col justify-between py-[14svh] overflow-hidden will-change-[opacity]"
               aria-hidden="true"
             >
               {/* Primary Oversized Embossed Stone-Tint Serif Band (Enters from Right -> Left) */}
