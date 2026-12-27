@@ -4,9 +4,11 @@ import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
 import { categorySchema } from '@/lib/schemas'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function createCategory(formData: any) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const validated = categorySchema.parse(formData)
     const doc = {
       name: validated.name,
@@ -31,6 +33,7 @@ export async function createCategory(formData: any) {
 
 export async function updateCategory(id: string, formData: any) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const validated = categorySchema.parse(formData)
     const queryId = toObjectId(id)
     const updateData = {
@@ -59,6 +62,7 @@ export async function updateCategory(id: string, formData: any) {
 
 export async function deleteCategory(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('categories').deleteOne({
       $or: [{ _id: queryId }, { id }],

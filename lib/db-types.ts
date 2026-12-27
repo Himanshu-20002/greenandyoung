@@ -1,4 +1,5 @@
-export type Role = 'SUPER_ADMIN' | 'ADMIN' | 'DESIGNER' | 'PROJECT_ENGINEER' | 'CUSTOMER'
+export type AdminRole = 'SUPER_ADMIN' | 'CATALOGUE_MANAGER' | 'SALES_MANAGER' | 'ADMIN'
+export type Role = AdminRole | 'DESIGNER' | 'PROJECT_ENGINEER' | 'CUSTOMER'
 
 export interface UserDoc {
   id?: string

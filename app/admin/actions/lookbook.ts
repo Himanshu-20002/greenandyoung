@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function addPortfolioItem(packageId: string, imageUrl: string, title: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     if (!packageId) throw new Error('Package ID is required')
     if (!imageUrl) throw new Error('Image URL is required')
 
@@ -28,6 +30,7 @@ export async function addPortfolioItem(packageId: string, imageUrl: string, titl
 
 export async function updatePortfolioItem(id: string, title: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     if (!id) throw new Error('Portfolio Item ID is required')
     const queryId = toObjectId(id)
 
@@ -50,6 +53,7 @@ export async function updatePortfolioItem(id: string, title: string) {
 
 export async function deletePortfolioItem(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     if (!id) throw new Error('Portfolio Item ID is required')
     const queryId = toObjectId(id)
 

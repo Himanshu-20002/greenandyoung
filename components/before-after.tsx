@@ -28,7 +28,7 @@ export const SIX_SLIDES: SlideItem[] = [
     roomTag: 'Living Lounge Design',
     label: 'Before: Empty Room',
     isAfter: false,
-    image: '/images/transformations/living-before.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385123/green-and-young/transformations/living-before.jpg',
   },
   {
     id: 'living-after',
@@ -38,7 +38,7 @@ export const SIX_SLIDES: SlideItem[] = [
     roomTag: 'Living Lounge Design',
     label: 'After: Luxury Living Room',
     isAfter: true,
-    image: '/images/transformations/living-after.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385123/green-and-young/transformations/living-after.jpg',
   },
   // Room 1: Bespoke Master Bedroom Suite
   {
@@ -49,7 +49,7 @@ export const SIX_SLIDES: SlideItem[] = [
     roomTag: 'Master Bedroom Design',
     label: 'Before: Empty Space',
     isAfter: false,
-    image: '/images/transformations/bedroom-before.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/transformations/bedroom-before.jpg',
   },
   {
     id: 'bedroom-after',
@@ -59,7 +59,7 @@ export const SIX_SLIDES: SlideItem[] = [
     roomTag: 'Master Bedroom Design',
     label: 'After: Finished Bedroom',
     isAfter: true,
-    image: '/images/transformations/bedroom-after.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/transformations/bedroom-after.jpg',
   },
   // Room 2: German Modular Island Kitchen
   {
@@ -70,7 +70,7 @@ export const SIX_SLIDES: SlideItem[] = [
     roomTag: 'Modular Kitchen Design',
     label: 'Before: Raw Space',
     isAfter: false,
-    image: '/images/transformations/kitchen-before.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385123/green-and-young/transformations/kitchen-before.jpg',
   },
   {
     id: 'kitchen-after',
@@ -80,7 +80,7 @@ export const SIX_SLIDES: SlideItem[] = [
     roomTag: 'Modular Kitchen Design',
     label: 'After: Modular Kitchen',
     isAfter: true,
-    image: '/images/transformations/kitchen-after.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385123/green-and-young/transformations/kitchen-after.jpg',
   },
 ]
 

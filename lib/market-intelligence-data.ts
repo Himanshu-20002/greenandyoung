@@ -27,7 +27,7 @@ export const ARTICLES: ArticleItem[] = [
     category: 'Market Intelligence',
     readTime: '5 min read',
     date: 'March 2026',
-    image: '/images/intelligence/ncr-luxury-living.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385110/green-and-young/intelligence/ncr-luxury-living.jpg',
     summary:
       'An in-depth analysis of why high-net-worth homeowners in Noida Sector 144, Knightsbridge & Gurgaon Camellias are rejecting fragmented contractors in favor of unified architectural design-build teams.',
     author: {
@@ -74,7 +74,7 @@ export const ARTICLES: ArticleItem[] = [
     category: 'Material Engineering',
     readTime: '6 min read',
     date: 'February 2026',
-    image: '/images/intelligence/german-modular-engineering.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385110/green-and-young/intelligence/german-modular-engineering.jpg',
     summary:
       'Why factory-calibrated Blum hardware, laser-banded PU finishes, and bookmatched Statuario quartz counter surfaces yield 35% higher appraisal value in resale luxury residences.',
     author: {
@@ -121,7 +121,7 @@ export const ARTICLES: ArticleItem[] = [
     category: 'Architectural Acoustics',
     readTime: '4 min read',
     date: 'February 2026',
-    image: '/images/intelligence/biophilic-acoustic-sanctuary.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385109/green-and-young/intelligence/biophilic-acoustic-sanctuary.jpg',
     summary:
       'Exploring the science of micro-perforated acoustic walnut panels, concealed sensor cove illumination, and silent HVAC conduits inside master bedroom retreats.',
     author: {
@@ -167,7 +167,7 @@ export const ARTICLES: ArticleItem[] = [
     category: 'Material Engineering',
     readTime: '5 min read',
     date: 'January 2026',
-    image: '/images/intelligence/circadian-architectural-lighting.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385109/green-and-young/intelligence/circadian-architectural-lighting.jpg',
     summary:
       'A chemical porosity & thermal stress audit comparing natural Italian Calacatta slabs against engineered composite quartz under heavy Indian culinary conditions.',
     author: {

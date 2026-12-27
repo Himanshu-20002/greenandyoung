@@ -1,0 +1,927 @@
+{
+  "generatedAt": "2026-12-27T15:25:24.991Z",
+  "cloudName": "dnmebxa5g",
+  "totalAssets": 92,
+  "assets": [
+    {
+      "localPath": "/images/awards/award-01.jpg",
+      "publicId": "green-and-young/awards/award-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385108/green-and-young/awards/award-01.jpg",
+      "width": 1600,
+      "height": 1059,
+      "format": "jpg",
+      "bytes": 519298
+    },
+    {
+      "localPath": "/images/awards/award-02.jpg",
+      "publicId": "green-and-young/awards/award-02",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385108/green-and-young/awards/award-02.jpg",
+      "width": 1280,
+      "height": 852,
+      "format": "jpg",
+      "bytes": 107758
+    },
+    {
+      "localPath": "/images/awards/award-03.jpg",
+      "publicId": "green-and-young/awards/award-03",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385108/green-and-young/awards/award-03.jpg",
+      "width": 1080,
+      "height": 715,
+      "format": "jpg",
+      "bytes": 94295
+    },
+    {
+      "localPath": "/images/awards/award-04.jpeg",
+      "publicId": "green-and-young/awards/award-04",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385108/green-and-young/awards/award-04.jpg",
+      "width": 1600,
+      "height": 1066,
+      "format": "jpg",
+      "bytes": 433902
+    },
+    {
+      "localPath": "/images/awards/award-05.jpeg",
+      "publicId": "green-and-young/awards/award-05",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385108/green-and-young/awards/award-05.jpg",
+      "width": 1536,
+      "height": 1023,
+      "format": "jpg",
+      "bytes": 167001
+    },
+    {
+      "localPath": "/images/awards/award-06.png",
+      "publicId": "green-and-young/awards/award-06",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385108/green-and-young/awards/award-06.png",
+      "width": 1600,
+      "height": 1066,
+      "format": "png",
+      "bytes": 634852
+    },
+    {
+      "localPath": "/images/awards/award-07.png",
+      "publicId": "green-and-young/awards/award-07",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385109/green-and-young/awards/award-07.png",
+      "width": 1600,
+      "height": 1066,
+      "format": "png",
+      "bytes": 644001
+    },
+    {
+      "localPath": "/images/awards/award-08.png",
+      "publicId": "green-and-young/awards/award-08",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385109/green-and-young/awards/award-08.png",
+      "width": 1600,
+      "height": 1066,
+      "format": "png",
+      "bytes": 970329
+    },
+    {
+      "localPath": "/images/intelligence/biophilic-acoustic-sanctuary.jpg",
+      "publicId": "green-and-young/intelligence/biophilic-acoustic-sanctuary",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385109/green-and-young/intelligence/biophilic-acoustic-sanctuary.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 828172
+    },
+    {
+      "localPath": "/images/intelligence/circadian-architectural-lighting.jpg",
+      "publicId": "green-and-young/intelligence/circadian-architectural-lighting",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385109/green-and-young/intelligence/circadian-architectural-lighting.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 871551
+    },
+    {
+      "localPath": "/images/intelligence/german-modular-engineering.jpg",
+      "publicId": "green-and-young/intelligence/german-modular-engineering",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385110/green-and-young/intelligence/german-modular-engineering.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 780085
+    },
+    {
+      "localPath": "/images/intelligence/ncr-luxury-living.jpg",
+      "publicId": "green-and-young/intelligence/ncr-luxury-living",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385110/green-and-young/intelligence/ncr-luxury-living.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 865599
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/champagne-beige.webp",
+      "publicId": "green-and-young/interior-studio/finishes/champagne-beige",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385110/green-and-young/interior-studio/finishes/champagne-beige.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 3818
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/charcoal.webp",
+      "publicId": "green-and-young/interior-studio/finishes/charcoal",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385110/green-and-young/interior-studio/finishes/charcoal.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 3878
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/deep-espresso.webp",
+      "publicId": "green-and-young/interior-studio/finishes/deep-espresso",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385110/green-and-young/interior-studio/finishes/deep-espresso.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 18130
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/matte-ivory.webp",
+      "publicId": "green-and-young/interior-studio/finishes/matte-ivory",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385110/green-and-young/interior-studio/finishes/matte-ivory.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 2236
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/muted-olive.webp",
+      "publicId": "green-and-young/interior-studio/finishes/muted-olive",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385111/green-and-young/interior-studio/finishes/muted-olive.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 3248
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/natural-oak.webp",
+      "publicId": "green-and-young/interior-studio/finishes/natural-oak",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385111/green-and-young/interior-studio/finishes/natural-oak.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 41180
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/sage-green.webp",
+      "publicId": "green-and-young/interior-studio/finishes/sage-green",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385111/green-and-young/interior-studio/finishes/sage-green.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 2482
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/sandstone.webp",
+      "publicId": "green-and-young/interior-studio/finishes/sandstone",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385111/green-and-young/interior-studio/finishes/sandstone.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 93460
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/soft-grey.webp",
+      "publicId": "green-and-young/interior-studio/finishes/soft-grey",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385111/green-and-young/interior-studio/finishes/soft-grey.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 6380
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/walnut-brown.webp",
+      "publicId": "green-and-young/interior-studio/finishes/walnut-brown",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385112/green-and-young/interior-studio/finishes/walnut-brown.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 41122
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/warm-taupe.webp",
+      "publicId": "green-and-young/interior-studio/finishes/warm-taupe",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385112/green-and-young/interior-studio/finishes/warm-taupe.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 2264
+    },
+    {
+      "localPath": "/images/interior-studio/finishes/warm-white.webp",
+      "publicId": "green-and-young/interior-studio/finishes/warm-white",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385112/green-and-young/interior-studio/finishes/warm-white.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 2524
+    },
+    {
+      "localPath": "/images/interior-studio/hero/studio-hero-01.webp",
+      "publicId": "green-and-young/interior-studio/hero/studio-hero-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385112/green-and-young/interior-studio/hero/studio-hero-01.webp",
+      "width": 1920,
+      "height": 1080,
+      "format": "webp",
+      "bytes": 131034
+    },
+    {
+      "localPath": "/images/interior-studio/hero/studio-hero-02.webp",
+      "publicId": "green-and-young/interior-studio/hero/studio-hero-02",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385112/green-and-young/interior-studio/hero/studio-hero-02.webp",
+      "width": 1920,
+      "height": 1080,
+      "format": "webp",
+      "bytes": 97096
+    },
+    {
+      "localPath": "/images/interior-studio/materials/beige-marble.webp",
+      "publicId": "green-and-young/interior-studio/materials/beige-marble",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385113/green-and-young/interior-studio/materials/beige-marble.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 44294
+    },
+    {
+      "localPath": "/images/interior-studio/materials/charcoal-matte-finish.webp",
+      "publicId": "green-and-young/interior-studio/materials/charcoal-matte-finish",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385113/green-and-young/interior-studio/materials/charcoal-matte-finish.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 24720
+    },
+    {
+      "localPath": "/images/interior-studio/materials/dark-walnut-veneer.webp",
+      "publicId": "green-and-young/interior-studio/materials/dark-walnut-veneer",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385113/green-and-young/interior-studio/materials/dark-walnut-veneer.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 82834
+    },
+    {
+      "localPath": "/images/interior-studio/materials/grey-stone.webp",
+      "publicId": "green-and-young/interior-studio/materials/grey-stone",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385113/green-and-young/interior-studio/materials/grey-stone.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 113028
+    },
+    {
+      "localPath": "/images/interior-studio/materials/light-oak-wood.webp",
+      "publicId": "green-and-young/interior-studio/materials/light-oak-wood",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385113/green-and-young/interior-studio/materials/light-oak-wood.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 68098
+    },
+    {
+      "localPath": "/images/interior-studio/materials/matte-ivory-laminate.webp",
+      "publicId": "green-and-young/interior-studio/materials/matte-ivory-laminate",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385113/green-and-young/interior-studio/materials/matte-ivory-laminate.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 2888
+    },
+    {
+      "localPath": "/images/interior-studio/materials/natural-walnut-wood.webp",
+      "publicId": "green-and-young/interior-studio/materials/natural-walnut-wood",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385114/green-and-young/interior-studio/materials/natural-walnut-wood.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 99646
+    },
+    {
+      "localPath": "/images/interior-studio/materials/natural-wood-grain.webp",
+      "publicId": "green-and-young/interior-studio/materials/natural-wood-grain",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385114/green-and-young/interior-studio/materials/natural-wood-grain.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 113054
+    },
+    {
+      "localPath": "/images/interior-studio/materials/neutral-textured-surface.webp",
+      "publicId": "green-and-young/interior-studio/materials/neutral-textured-surface",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385114/green-and-young/interior-studio/materials/neutral-textured-surface.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 63214
+    },
+    {
+      "localPath": "/images/interior-studio/materials/quartz-surface.webp",
+      "publicId": "green-and-young/interior-studio/materials/quartz-surface",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385114/green-and-young/interior-studio/materials/quartz-surface.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 59172
+    },
+    {
+      "localPath": "/images/interior-studio/materials/warm-beige-laminate.webp",
+      "publicId": "green-and-young/interior-studio/materials/warm-beige-laminate",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385114/green-and-young/interior-studio/materials/warm-beige-laminate.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 14544
+    },
+    {
+      "localPath": "/images/interior-studio/materials/white-marble.webp",
+      "publicId": "green-and-young/interior-studio/materials/white-marble",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/materials/white-marble.webp",
+      "width": 800,
+      "height": 800,
+      "format": "webp",
+      "bytes": 13860
+    },
+    {
+      "localPath": "/images/interior-studio/products/bathroom/bathroom-contemporary-interior-01.webp",
+      "publicId": "green-and-young/interior-studio/products/bathroom/bathroom-contemporary-interior-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/products/bathroom/bathroom-contemporary-interior-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 98906
+    },
+    {
+      "localPath": "/images/interior-studio/products/bathroom/bathroom-luxury-storage-01.webp",
+      "publicId": "green-and-young/interior-studio/products/bathroom/bathroom-luxury-storage-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/products/bathroom/bathroom-luxury-storage-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 90422
+    },
+    {
+      "localPath": "/images/interior-studio/products/bathroom/bathroom-modern-vanity-01.webp",
+      "publicId": "green-and-young/interior-studio/products/bathroom/bathroom-modern-vanity-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/products/bathroom/bathroom-modern-vanity-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 75414
+    },
+    {
+      "localPath": "/images/interior-studio/products/bedroom/bedroom-contemporary-furniture-01.webp",
+      "publicId": "green-and-young/interior-studio/products/bedroom/bedroom-contemporary-furniture-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/products/bedroom/bedroom-contemporary-furniture-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 95300
+    },
+    {
+      "localPath": "/images/interior-studio/products/bedroom/bedroom-space-saving-design-01.webp",
+      "publicId": "green-and-young/interior-studio/products/bedroom/bedroom-space-saving-design-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/products/bedroom/bedroom-space-saving-design-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 110712
+    },
+    {
+      "localPath": "/images/interior-studio/products/bedroom/bedroom-storage-system-01.webp",
+      "publicId": "green-and-young/interior-studio/products/bedroom/bedroom-storage-system-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385115/green-and-young/interior-studio/products/bedroom/bedroom-storage-system-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 57042
+    },
+    {
+      "localPath": "/images/interior-studio/products/dining-room/dining-room-contemporary-interior-01.webp",
+      "publicId": "green-and-young/interior-studio/products/dining-room/dining-room-contemporary-interior-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/dining-room/dining-room-contemporary-interior-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 118580
+    },
+    {
+      "localPath": "/images/interior-studio/products/dining-room/dining-room-modern-unit-01.webp",
+      "publicId": "green-and-young/interior-studio/products/dining-room/dining-room-modern-unit-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/dining-room/dining-room-modern-unit-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 101796
+    },
+    {
+      "localPath": "/images/interior-studio/products/dining-room/dining-room-wall-storage-01.webp",
+      "publicId": "green-and-young/interior-studio/products/dining-room/dining-room-wall-storage-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/dining-room/dining-room-wall-storage-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 61528
+    },
+    {
+      "localPath": "/images/interior-studio/products/living-room/living-room-entertainment-unit-01.webp",
+      "publicId": "green-and-young/interior-studio/products/living-room/living-room-entertainment-unit-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/living-room/living-room-entertainment-unit-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 74234
+    },
+    {
+      "localPath": "/images/interior-studio/products/living-room/living-room-feature-wall-storage-01.webp",
+      "publicId": "green-and-young/interior-studio/products/living-room/living-room-feature-wall-storage-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/living-room/living-room-feature-wall-storage-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 58732
+    },
+    {
+      "localPath": "/images/interior-studio/products/living-room/living-room-tv-console-01.webp",
+      "publicId": "green-and-young/interior-studio/products/living-room/living-room-tv-console-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/living-room/living-room-tv-console-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 88622
+    },
+    {
+      "localPath": "/images/interior-studio/products/master-bedroom/master-bedroom-minimalist-interior-01.webp",
+      "publicId": "green-and-young/interior-studio/products/master-bedroom/master-bedroom-minimalist-interior-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385116/green-and-young/interior-studio/products/master-bedroom/master-bedroom-minimalist-interior-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 102172
+    },
+    {
+      "localPath": "/images/interior-studio/products/master-bedroom/master-bedroom-storage-wall-01.webp",
+      "publicId": "green-and-young/interior-studio/products/master-bedroom/master-bedroom-storage-wall-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/master-bedroom/master-bedroom-storage-wall-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 71610
+    },
+    {
+      "localPath": "/images/interior-studio/products/master-bedroom/master-bedroom-upholstered-bed-01.webp",
+      "publicId": "green-and-young/interior-studio/products/master-bedroom/master-bedroom-upholstered-bed-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/master-bedroom/master-bedroom-upholstered-bed-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 116924
+    },
+    {
+      "localPath": "/images/interior-studio/products/modular-kitchen/modular-kitchen-island-01.webp",
+      "publicId": "green-and-young/interior-studio/products/modular-kitchen/modular-kitchen-island-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/modular-kitchen/modular-kitchen-island-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 110548
+    },
+    {
+      "localPath": "/images/interior-studio/products/modular-kitchen/modular-kitchen-l-shaped-01.webp",
+      "publicId": "green-and-young/interior-studio/products/modular-kitchen/modular-kitchen-l-shaped-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/modular-kitchen/modular-kitchen-l-shaped-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 68324
+    },
+    {
+      "localPath": "/images/interior-studio/products/modular-kitchen/modular-kitchen-parallel-01.webp",
+      "publicId": "green-and-young/interior-studio/products/modular-kitchen/modular-kitchen-parallel-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/modular-kitchen/modular-kitchen-parallel-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 83638
+    },
+    {
+      "localPath": "/images/interior-studio/products/pooja-room/pooja-room-premium-interior-01.webp",
+      "publicId": "green-and-young/interior-studio/products/pooja-room/pooja-room-premium-interior-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/pooja-room/pooja-room-premium-interior-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 84614
+    },
+    {
+      "localPath": "/images/interior-studio/products/pooja-room/pooja-room-wall-mounted-unit-01.webp",
+      "publicId": "green-and-young/interior-studio/products/pooja-room/pooja-room-wall-mounted-unit-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/pooja-room/pooja-room-wall-mounted-unit-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 57708
+    },
+    {
+      "localPath": "/images/interior-studio/products/pooja-room/pooja-room-wooden-mandir-01.webp",
+      "publicId": "green-and-young/interior-studio/products/pooja-room/pooja-room-wooden-mandir-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385117/green-and-young/interior-studio/products/pooja-room/pooja-room-wooden-mandir-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 92146
+    },
+    {
+      "localPath": "/images/interior-studio/products/wardrobe/wardrobe-hinged-design-01.webp",
+      "publicId": "green-and-young/interior-studio/products/wardrobe/wardrobe-hinged-design-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385118/green-and-young/interior-studio/products/wardrobe/wardrobe-hinged-design-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 63896
+    },
+    {
+      "localPath": "/images/interior-studio/products/wardrobe/wardrobe-sliding-design-01.webp",
+      "publicId": "green-and-young/interior-studio/products/wardrobe/wardrobe-sliding-design-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385118/green-and-young/interior-studio/products/wardrobe/wardrobe-sliding-design-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 65104
+    },
+    {
+      "localPath": "/images/interior-studio/products/wardrobe/wardrobe-walk-in-concept-01.webp",
+      "publicId": "green-and-young/interior-studio/products/wardrobe/wardrobe-walk-in-concept-01",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385118/green-and-young/interior-studio/products/wardrobe/wardrobe-walk-in-concept-01.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 139596
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/bathroom.webp",
+      "publicId": "green-and-young/interior-studio/rooms/bathroom",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385118/green-and-young/interior-studio/rooms/bathroom.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 111050
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/bedroom.webp",
+      "publicId": "green-and-young/interior-studio/rooms/bedroom",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/bedroom.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 99490
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/dining-room.webp",
+      "publicId": "green-and-young/interior-studio/rooms/dining-room",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/dining-room.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 127736
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/living-room.webp",
+      "publicId": "green-and-young/interior-studio/rooms/living-room",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/living-room.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 106594
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/master-bedroom.webp",
+      "publicId": "green-and-young/interior-studio/rooms/master-bedroom",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/master-bedroom.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 101888
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/modular-kitchen.webp",
+      "publicId": "green-and-young/interior-studio/rooms/modular-kitchen",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/modular-kitchen.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 67556
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/pooja-room.webp",
+      "publicId": "green-and-young/interior-studio/rooms/pooja-room",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/pooja-room.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 88564
+    },
+    {
+      "localPath": "/images/interior-studio/rooms/wardrobe.webp",
+      "publicId": "green-and-young/interior-studio/rooms/wardrobe",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385119/green-and-young/interior-studio/rooms/wardrobe.webp",
+      "width": 1600,
+      "height": 1200,
+      "format": "webp",
+      "bytes": 103854
+    },
+    {
+      "localPath": "/images/interiors/dining-suite.jpg",
+      "publicId": "green-and-young/interiors/dining-suite",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385120/green-and-young/interiors/dining-suite.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 856001
+    },
+    {
+      "localPath": "/images/interiors/mandir-sanctuary-2.jpg",
+      "publicId": "green-and-young/interiors/mandir-sanctuary-2",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385120/green-and-young/interiors/mandir-sanctuary-2.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 786422
+    },
+    {
+      "localPath": "/images/interiors/mandir-sanctuary.jpg",
+      "publicId": "green-and-young/interiors/mandir-sanctuary",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 958805
+    },
+    {
+      "localPath": "/images/interiors/master-suite-2.jpg",
+      "publicId": "green-and-young/interiors/master-suite-2",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385120/green-and-young/interiors/master-suite-2.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 820564
+    },
+    {
+      "localPath": "/images/interiors/master-suite.jpg",
+      "publicId": "green-and-young/interiors/master-suite",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385120/green-and-young/interiors/master-suite.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 755548
+    },
+    {
+      "localPath": "/images/interiors/media-lounge.jpg",
+      "publicId": "green-and-young/interiors/media-lounge",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385121/green-and-young/interiors/media-lounge.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 884965
+    },
+    {
+      "localPath": "/images/interiors/modular-kitchen-2.jpg",
+      "publicId": "green-and-young/interiors/modular-kitchen-2",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385121/green-and-young/interiors/modular-kitchen-2.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 769329
+    },
+    {
+      "localPath": "/images/interiors/modular-kitchen.jpg",
+      "publicId": "green-and-young/interiors/modular-kitchen",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385121/green-and-young/interiors/modular-kitchen.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 760564
+    },
+    {
+      "localPath": "/images/interiors/penthouse-living.jpg",
+      "publicId": "green-and-young/interiors/penthouse-living",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385121/green-and-young/interiors/penthouse-living.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 859383
+    },
+    {
+      "localPath": "/images/interiors/spa-bathroom.jpg",
+      "publicId": "green-and-young/interiors/spa-bathroom",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385121/green-and-young/interiors/spa-bathroom.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 719475
+    },
+    {
+      "localPath": "/images/interiors/walkin-wardrobe-2.jpg",
+      "publicId": "green-and-young/interiors/walkin-wardrobe-2",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385121/green-and-young/interiors/walkin-wardrobe-2.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 826149
+    },
+    {
+      "localPath": "/images/interiors/walkin-wardrobe.jpg",
+      "publicId": "green-and-young/interiors/walkin-wardrobe",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 856384
+    },
+    {
+      "localPath": "/images/logo/brand-logo.webp",
+      "publicId": "green-and-young/brand/brand-logo",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385122/green-and-young/brand/brand-logo.webp",
+      "width": 1930,
+      "height": 412,
+      "format": "webp",
+      "bytes": 73900
+    },
+    {
+      "localPath": "/images/logo/brand-mark.png",
+      "publicId": "green-and-young/brand/brand-mark",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385122/green-and-young/brand/brand-mark.png",
+      "width": 646,
+      "height": 576,
+      "format": "png",
+      "bytes": 93318
+    },
+    {
+      "localPath": "/images/transformations/bedroom-after.jpg",
+      "publicId": "green-and-young/transformations/bedroom-after",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385122/green-and-young/transformations/bedroom-after.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 704079
+    },
+    {
+      "localPath": "/images/transformations/bedroom-before.jpg",
+      "publicId": "green-and-young/transformations/bedroom-before",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385122/green-and-young/transformations/bedroom-before.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 603314
+    },
+    {
+      "localPath": "/images/transformations/kitchen-after.jpg",
+      "publicId": "green-and-young/transformations/kitchen-after",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385123/green-and-young/transformations/kitchen-after.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 653360
+    },
+    {
+      "localPath": "/images/transformations/kitchen-before.jpg",
+      "publicId": "green-and-young/transformations/kitchen-before",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385123/green-and-young/transformations/kitchen-before.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 647453
+    },
+    {
+      "localPath": "/images/transformations/living-after.jpg",
+      "publicId": "green-and-young/transformations/living-after",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385123/green-and-young/transformations/living-after.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 762120
+    },
+    {
+      "localPath": "/images/transformations/living-before.jpg",
+      "publicId": "green-and-young/transformations/living-before",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385123/green-and-young/transformations/living-before.jpg",
+      "width": 1376,
+      "height": 768,
+      "format": "jpg",
+      "bytes": 691633
+    },
+    {
+      "localPath": "/videos/hero-bg-poster.jpg",
+      "publicId": "green-and-young/hero/hero-bg-poster",
+      "resourceType": "image",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/image/upload/v1798385123/green-and-young/hero/hero-bg-poster.jpg",
+      "width": 1280,
+      "height": 720,
+      "format": "jpg",
+      "bytes": 72327
+    },
+    {
+      "localPath": "/videos/hero-bg.mp4",
+      "publicId": "green-and-young/hero/hero-bg",
+      "resourceType": "video",
+      "secureUrl": "https://res.cloudinary.com/dnmebxa5g/video/upload/v1798385123/green-and-young/hero/hero-bg.mp4",
+      "width": 1280,
+      "height": 720,
+      "format": "mp4",
+      "bytes": 1500653
+    }
+  ]
+}

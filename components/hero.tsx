@@ -49,8 +49,8 @@ interface Props {
 const fallbackSlides: HeroSlide[] = [
   {
     id: 'slide-penthouse',
-    bgImage: '/images/interiors/penthouse-living.jpg',
-    frameImage: '/images/interiors/penthouse-living.jpg',
+    bgImage: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
+    frameImage: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
     badgeText: 'Free 3D Laser Measurement',
     badgeLabel: 'COMPLETE HOME SETUP',
     imageAlt: 'Complete Luxury Living & Penthouse Setup by Green & Young',
@@ -68,17 +68,17 @@ const fallbackSlides: HeroSlide[] = [
       title: '3 BHK Complete Home Setup',
       slug: '3-bhk-turnkey',
       portfolioItems: [
-        { imageUrl: '/images/interiors/penthouse-living.jpg', title: 'Duplex Living Lounge' },
-        { imageUrl: '/images/interiors/dining-suite.jpg', title: 'Monolith Quartzite Dining' },
-        { imageUrl: '/images/interiors/modular-kitchen.jpg', title: 'German Blum Island' },
-        { imageUrl: '/images/interiors/master-suite.jpg', title: 'Master Bedroom Suite' }
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg', title: 'Duplex Living Lounge' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg', title: 'Monolith Quartzite Dining' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg', title: 'German Blum Island' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg', title: 'Master Bedroom Suite' }
       ]
     }
   },
   {
     id: 'slide-kitchen',
-    bgImage: '/images/interiors/modular-kitchen.jpg',
-    frameImage: '/images/interiors/modular-kitchen.jpg',
+    bgImage: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
+    frameImage: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
     badgeText: 'German Blum Modular Joinery',
     badgeLabel: '10-YEAR WARRANTY',
     imageAlt: 'German Modular Kitchen Architecture by Green & Young',
@@ -96,17 +96,17 @@ const fallbackSlides: HeroSlide[] = [
       title: 'Island Modular Kitchen',
       slug: 'island-modular-kitchen',
       portfolioItems: [
-        { imageUrl: '/images/interiors/modular-kitchen.jpg', title: 'Quartz Waterfall Island' },
-        { imageUrl: '/images/interiors/modular-kitchen-2.jpg', title: 'Concealed Appliance Wall' },
-        { imageUrl: '/images/interiors/dining-suite.jpg', title: 'Integrated Breakfast Bar' },
-        { imageUrl: '/images/interiors/walkin-wardrobe.jpg', title: 'Fluted Glass Storage' }
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg', title: 'Quartz Waterfall Island' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen-2.jpg', title: 'Concealed Appliance Wall' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg', title: 'Integrated Breakfast Bar' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg', title: 'Fluted Glass Storage' }
       ]
     }
   },
   {
     id: 'slide-suite',
-    bgImage: '/images/interiors/master-suite.jpg',
-    frameImage: '/images/interiors/master-suite.jpg',
+    bgImage: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
+    frameImage: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
     badgeText: 'Master Suites & Dressing Ateliers',
     badgeLabel: '45-DAY HANDOVER',
     imageAlt: 'Bespoke Master Suite & Walk-In Wardrobe by Green & Young',
@@ -124,10 +124,10 @@ const fallbackSlides: HeroSlide[] = [
       title: 'Master Bedroom Suite',
       slug: 'master-suite',
       portfolioItems: [
-        { imageUrl: '/images/interiors/master-suite.jpg', title: 'Acoustic Headboard Wall' },
-        { imageUrl: '/images/interiors/walkin-wardrobe.jpg', title: 'Walk-In Dressing Suite' },
-        { imageUrl: '/images/interiors/mandir-sanctuary.jpg', title: 'Backlit Onyx Mandir' },
-        { imageUrl: '/images/interiors/spa-bathroom.jpg', title: 'Calacatta Spa Washroom' }
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg', title: 'Acoustic Headboard Wall' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg', title: 'Walk-In Dressing Suite' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg', title: 'Backlit Onyx Mandir' },
+        { imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/spa-bathroom.jpg', title: 'Calacatta Spa Washroom' }
       ]
     }
   }
@@ -274,12 +274,12 @@ export function Hero({ slides = [] }: Props) {
   ]
 
   const defaultFilmStrip = [
-    { name: 'Duplex Living', image: '/images/interiors/penthouse-living.jpg' },
-    { name: 'Modular Kitchens', image: '/images/interiors/modular-kitchen.jpg' },
-    { name: 'Master Suites', image: '/images/interiors/master-suite.jpg' },
-    { name: 'Dining Suites', image: '/images/interiors/dining-suite.jpg' },
-    { name: 'Walk-In Closets', image: '/images/interiors/walkin-wardrobe.jpg' },
-    { name: 'Sacred Mandirs', image: '/images/interiors/mandir-sanctuary.jpg' }
+    { name: 'Duplex Living', image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg' },
+    { name: 'Modular Kitchens', image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg' },
+    { name: 'Master Suites', image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg' },
+    { name: 'Dining Suites', image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg' },
+    { name: 'Walk-In Closets', image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg' },
+    { name: 'Sacred Mandirs', image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg' }
   ]
 
   // Choose display list for film strip based on active slide package portfolio

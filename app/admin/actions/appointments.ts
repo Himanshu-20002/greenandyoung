@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, SALES_ROLES } from '@/lib/admin-auth'
 
 export async function updateAppointmentStatusAction(id: string, status: string) {
   try {
+    await requireAdminRole(SALES_ROLES)
     const queryId = toObjectId(id)
     await db.collection('appointments').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -26,6 +28,7 @@ export async function updateAppointmentStatusAction(id: string, status: string) 
 
 export async function deleteAppointmentAction(id: string) {
   try {
+    await requireAdminRole(SALES_ROLES)
     const queryId = toObjectId(id)
     await db.collection('appointments').deleteOne({
       $or: [{ _id: queryId }, { id }],

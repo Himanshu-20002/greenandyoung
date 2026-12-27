@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function AdminSettingsPage() {
   const aboutImageSetting = await db.collection('settings').findOne({ key: 'aboutImage' })
-  const aboutImage = aboutImageSetting?.value || '/images/interiors/penthouse-living.jpg'
+  const aboutImage = aboutImageSetting?.value || 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg'
 
   return (
     <div className="space-y-6">

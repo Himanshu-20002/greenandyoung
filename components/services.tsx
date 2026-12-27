@@ -152,10 +152,10 @@ export function Services() {
             preload="metadata"
             disablePictureInPicture
             disableRemotePlayback
-            poster="/videos/hero-bg-poster.jpg"
+            poster="https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385123/green-and-young/hero/hero-bg-poster.jpg"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           >
-            <source src="/videos/hero-bg.mp4" type="video/mp4" />
+            <source src="https://res.cloudinary.com/dnmebxa5g/video/upload/f_auto,q_auto/v1798385123/green-and-young/hero/hero-bg.mp4" type="video/mp4" />
           </video>
 
           {/* Cinematic Dark & Gold Atmosphere Overlays */}

@@ -41,11 +41,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/images/logo/Tab_logo.png' },
+      { url: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/brand/brand-mark.png' },
       { url: '/favicon.ico' },
     ],
-    shortcut: '/images/logo/Tab_logo.png',
-    apple: '/images/logo/Tab_logo.png',
+    shortcut: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/brand/brand-mark.png',
+    apple: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/brand/brand-mark.png',
   },
   twitter: {
     card: 'summary_large_image',
