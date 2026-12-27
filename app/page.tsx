@@ -13,6 +13,14 @@ import { StatsStrip } from '@/components/stats-strip'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { BottomSheetForm } from '@/components/bottom-sheet-form'
 
+const SmartInteriorHub = dynamicImport(
+  () => import('@/components/smart-interior-hub').then((mod) => mod.SmartInteriorHub),
+  {
+    ssr: true,
+    loading: () => <div className="h-[620px] animate-pulse bg-[#FAF8F5] my-10" />,
+  }
+)
+
 const GyAdvantage = dynamicImport(() => import('@/components/gy-advantage').then(mod => mod.GyAdvantage), {
   ssr: true,
   loading: () => <div className="h-80 animate-pulse bg-card/10 rounded-[32px] my-10" />
@@ -55,56 +63,56 @@ export default async function Page() {
   let plainGalleryImages: any[] = [
     {
       id: 'gallery-1',
-      imageUrl: '/images/interiors/penthouse-living.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
       caption: 'The Duplex Living Suite — ATS Knightsbridge, Noida',
       category: 'Living & Lounges',
       active: true,
     },
     {
       id: 'gallery-2',
-      imageUrl: '/images/interiors/modular-kitchen.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
       caption: 'German Precision Quartzite Waterfall Island — The Camellias',
       category: 'Modular Kitchens',
       active: true,
     },
     {
       id: 'gallery-3',
-      imageUrl: '/images/interiors/master-suite.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
       caption: 'Sanctuary Suite with Fluted Walnut Millwork — Gulshan Dynasty',
       category: 'Master Suites',
       active: true,
     },
     {
       id: 'gallery-4',
-      imageUrl: '/images/interiors/mandir-sanctuary.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg',
       caption: 'Backlit Translucent Onyx & Brass Jaali Mandir — Supernova Noida',
       category: 'Sacred Mandirs',
       active: true,
     },
     {
       id: 'gallery-5',
-      imageUrl: '/images/interiors/walkin-wardrobe.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg',
       caption: 'Boutique Fluted Glass Dressing Atelier — Experion Windchants',
       category: 'Walk-In Wardrobes',
       active: true,
     },
     {
       id: 'gallery-6',
-      imageUrl: '/images/interiors/dining-suite.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
       caption: '10-Seater Monolith Quartzite Dining — DLF Magnolias',
       category: 'Living & Lounges',
       active: true,
     },
     {
       id: 'gallery-7',
-      imageUrl: '/images/interiors/spa-bathroom.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/spa-bathroom.jpg',
       caption: 'Calacatta Bookmatched Spa Bath with Freestanding Tub — Godrej Woods',
       category: 'Spa Bathrooms',
       active: true,
     },
     {
       id: 'gallery-8',
-      imageUrl: '/images/interiors/media-lounge.jpg',
+      imageUrl: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/media-lounge.jpg',
       caption: 'Midnight Acoustic Private Cinema — Jaypee Greens',
       category: 'Living & Lounges',
       active: true,
@@ -112,17 +120,20 @@ export default async function Page() {
   ]
   let plainBeforeAfterImages: any[] = []
 
-  const dbSlides = await getHomepageSlides()
+  const [dbSlides, dbGallery, dbBeforeAfter] = await Promise.all([
+    getHomepageSlides(),
+    getHomepageGalleryImages(),
+    getHomepageBeforeAfterImages(),
+  ])
+
   if (dbSlides && dbSlides.length > 0) {
     plainSlides = dbSlides
   }
 
-  const dbGallery = await getHomepageGalleryImages()
   if (dbGallery && dbGallery.length > 0) {
     plainGalleryImages = dbGallery
   }
 
-  const dbBeforeAfter = await getHomepageBeforeAfterImages()
   if (dbBeforeAfter && dbBeforeAfter.length > 0) {
     plainBeforeAfterImages = dbBeforeAfter
   }
@@ -137,17 +148,20 @@ export default async function Page() {
       </ErrorBoundary>
       <div className="section-render-optimize">
         <ErrorBoundary>
-          <EngineeredServices />
-        </ErrorBoundary>
-      </div>
-      <div className="section-render-optimize">
-        <ErrorBoundary>
           <StatsStrip />
         </ErrorBoundary>
       </div>
       <ErrorBoundary>
         <Services />
       </ErrorBoundary>
+      <ErrorBoundary>
+        <SmartInteriorHub />
+      </ErrorBoundary>
+      <div className="section-render-optimize">
+        <ErrorBoundary>
+          <EngineeredServices />
+        </ErrorBoundary>
+      </div>
 
       <div className="section-render-optimize">
         <ErrorBoundary>

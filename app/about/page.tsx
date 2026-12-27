@@ -135,7 +135,7 @@ export default function AboutPage() {
           <div className="lg:col-span-6 space-y-4">
             <div className="relative h-[340px] sm:h-[420px] rounded-3xl overflow-hidden border border-[#E7E3DC] shadow-xl">
               <Image
-                src="/images/interiors/penthouse-living.jpg"
+                src="https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg"
                 alt="Green & Young Interiors Living Room"
                 fill
                 className="object-cover"
@@ -146,7 +146,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-[#E7E3DC] shadow-md">
                 <Image
-                  src="/images/interiors/modular-kitchen.jpg"
+                  src="https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg"
                   alt="Green & Young Modular Kitchen"
                   fill
                   className="object-cover"
@@ -155,7 +155,7 @@ export default function AboutPage() {
               </div>
               <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-[#E7E3DC] shadow-md">
                 <Image
-                  src="/images/interiors/master-suite.jpg"
+                  src="https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg"
                   alt="Green & Young Master Suite"
                   fill
                   className="object-cover"

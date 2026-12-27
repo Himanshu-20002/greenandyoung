@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc, normalizeDocs } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function getGalleryImages() {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const images = await db
       .collection('gallery_images')
       .find({})
@@ -19,6 +21,7 @@ export async function getGalleryImages() {
 
 export async function createGalleryImage(data: { imageUrl: string; caption?: string; category: string; active?: boolean }) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const doc = {
       imageUrl: data.imageUrl,
       caption: data.caption || '',
@@ -40,6 +43,7 @@ export async function updateGalleryImage(
   data: { imageUrl?: string; caption?: string; category?: string; active?: boolean }
 ) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('gallery_images').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -58,6 +62,7 @@ export async function updateGalleryImage(
 
 export async function deleteGalleryImage(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('gallery_images').deleteOne({
       $or: [{ _id: queryId }, { id }],

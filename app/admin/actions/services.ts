@@ -4,9 +4,11 @@ import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
 import { serviceSchema } from '@/lib/schemas'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function createService(formData: any) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const validated = serviceSchema.parse(formData)
     const doc = {
       name: validated.name,
@@ -24,6 +26,7 @@ export async function createService(formData: any) {
 
 export async function updateService(id: string, formData: any) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const validated = serviceSchema.parse(formData)
     const queryId = toObjectId(id)
     await db.collection('services').updateOne(
@@ -41,6 +44,7 @@ export async function updateService(id: string, formData: any) {
 
 export async function deleteService(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('services').deleteOne({
       $or: [{ _id: queryId }, { id }],

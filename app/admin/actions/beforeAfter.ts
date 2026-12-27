@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc, normalizeDocs } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function getBeforeAfterImages() {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const images = await db
       .collection('before_after_images')
       .find({})
@@ -26,6 +28,7 @@ export async function createBeforeAfterImage(data: {
   sortOrder?: number
 }) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const doc = {
       beforeImage: data.beforeImage,
       afterImage: data.afterImage,
@@ -57,6 +60,7 @@ export async function updateBeforeAfterImage(
   }
 ) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('before_after_images').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -75,6 +79,7 @@ export async function updateBeforeAfterImage(
 
 export async function deleteBeforeAfterImage(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('before_after_images').deleteOne({
       $or: [{ _id: queryId }, { id }],

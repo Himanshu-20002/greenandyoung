@@ -3,7 +3,25 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, Calendar, Package, MessageSquare, LogOut, Shield, Users, Mail, Sliders, Sun, Moon, Menu, X, Sparkles, Tag, Image as GalleryIcon, BookOpen } from 'lucide-react'
+import { LayoutDashboard, Calendar, Package, MessageSquare, LogOut, Shield, Users, Mail, Sliders, Sun, Moon, Menu, X, Sparkles, Tag, Image as GalleryIcon, BookOpen, Compass, Layers, Palette, IndianRupee, FolderKanban, FileText, History } from 'lucide-react'
+import { useSessionContext } from '@/components/session-provider'
+
+function formatAdminRole(role?: string | null): string {
+  if (!role) return 'Staff'
+  return role
+    .split('_')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(' ')
+}
+
+function getInitials(name?: string | null, email?: string | null): string {
+  const source = (name || email || 'AD').trim()
+  const parts = source.split(/\s+/).filter(Boolean)
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+  }
+  return source.slice(0, 2).toUpperCase()
+}
 
 export default function AdminLayout({
   children,
@@ -14,6 +32,11 @@ export default function AdminLayout({
   const [mounted, setMounted] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const pathname = usePathname()
+  const { session } = useSessionContext()
+
+  const adminName = session?.user?.name || session?.user?.email || 'Admin User'
+  const adminRoleLabel = formatAdminRole(session?.user?.role)
+  const adminInitials = getInitials(session?.user?.name, session?.user?.email)
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('admin-theme') as 'dark' | 'light' | null
@@ -44,12 +67,44 @@ export default function AdminLayout({
     )
   }
 
+  const role = session?.user?.role || ''
+  const isSuperAdmin = role === 'SUPER_ADMIN' || role === 'ADMIN'
+  const canManageCatalogue = isSuperAdmin || role === 'CATALOGUE_MANAGER'
+  const canViewSales = isSuperAdmin || role === 'SALES_MANAGER'
+
+  const studioItems = [
+    { href: '/admin/interior', label: 'Studio Overview', icon: Compass },
+    ...(canManageCatalogue
+      ? [
+          { href: '/admin/interior/rooms', label: 'Studio Rooms', icon: LayoutDashboard },
+          { href: '/admin/interior/products', label: 'Studio Products', icon: Layers },
+          { href: '/admin/interior/materials', label: 'Materials', icon: Package },
+          { href: '/admin/interior/finishes', label: 'Finishes', icon: Palette },
+          { href: '/admin/interior/pricing', label: 'Pricing Rules', icon: IndianRupee },
+          { href: '/admin/interior/packages', label: 'Studio Packages', icon: Tag },
+        ]
+      : []),
+    ...(canViewSales
+      ? [
+          { href: '/admin/interior/projects', label: 'Customer Projects', icon: FolderKanban },
+          { href: '/admin/interior/enquiries', label: 'Quotation Enquiries', icon: FileText },
+        ]
+      : []),
+    ...(isSuperAdmin
+      ? [{ href: '/admin/interior/audit-logs', label: 'Audit Logs', icon: History }]
+      : []),
+  ]
+
   const navLinks = [
     {
       group: 'General',
       items: [
         { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
       ]
+    },
+    {
+      group: 'Smart Interior Studio',
+      items: studioItems,
     },
     {
       group: 'Experience Studio',
@@ -101,8 +156,8 @@ export default function AdminLayout({
         {/* Sidebar Navigation */}
         <aside className={`
           fixed lg:static inset-y-0 left-0 z-50 w-64 border-r border-border bg-card flex flex-col justify-between flex-shrink-0 
-          transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-0 lg:translate-x-0'} 
-          lg:block transition-all duration-300 ease-in-out
+          transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'} 
+          transition-transform duration-300 ease-in-out
         `}>
           <div>
             {/* Brand Header */}
@@ -201,11 +256,11 @@ export default function AdminLayout({
 
               <div className="flex items-center gap-3">
                 <div className="text-right hidden sm:block">
-                  <span className="block text-xs font-bold leading-none text-foreground">Administrator</span>
-                  <span className="block text-[9px] text-muted-foreground tracking-wider uppercase mt-1">Super Admin</span>
+                  <span className="block text-xs font-bold leading-none text-foreground">{adminName}</span>
+                  <span className="block text-[9px] text-muted-foreground tracking-wider uppercase mt-1">{adminRoleLabel}</span>
                 </div>
                 <div className="w-9 h-9 rounded-full bg-accent text-accent-foreground font-extrabold text-xs flex items-center justify-center border border-accent/20 shadow-md">
-                  SA
+                  {adminInitials}
                 </div>
               </div>
             </div>

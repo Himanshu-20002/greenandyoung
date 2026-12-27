@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc, normalizeDocs } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function getPromotions() {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const promotions = await db
       .collection('promotions')
       .find({})
@@ -24,6 +26,7 @@ export async function createPromotion(data: {
   active?: boolean
 }) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const doc = {
       name: data.name,
       badgeLabel: data.badgeLabel,
@@ -52,6 +55,7 @@ export async function updatePromotion(
   }
 ) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('promotions').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -69,6 +73,7 @@ export async function updatePromotion(
 
 export async function deletePromotion(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('promotions').deleteOne({
       $or: [{ _id: queryId }, { id }],

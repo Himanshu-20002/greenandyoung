@@ -3,6 +3,7 @@ import { db } from '@/lib/mongodb'
 import { bookingSchema } from '@/lib/schemas'
 import { sendEmail, getBookingConfirmationTemplate, getAdminNotificationTemplate } from '@/lib/emails'
 import { normalizeDoc, normalizeDocs, toObjectId } from '@/lib/db-helpers'
+import { requireAdminRole, SALES_ROLES, toAdminAuthErrorResponse } from '@/lib/admin-auth'
 
 function generateReference() {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
@@ -103,8 +104,10 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   try {
+    await requireAdminRole(SALES_ROLES, request.headers)
     const { searchParams } = new URL(request.url)
-    const limit = Number(searchParams.get('limit')) || 50
+    const rawLimit = Number(searchParams.get('limit')) || 50
+    const limit = Math.min(Math.max(1, Math.floor(rawLimit)), 200)
 
     const bookings = await db
       .collection('bookings')
@@ -114,7 +117,10 @@ export async function GET(request: Request) {
       .toArray()
 
     return NextResponse.json(normalizeDocs(bookings))
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    const authRes = toAdminAuthErrorResponse(error)
+    if (authRes) return authRes
+    console.error('[Bookings GET] Error:', error)
+    return NextResponse.json({ error: 'Failed to fetch bookings.' }, { status: 500 })
   }
 }

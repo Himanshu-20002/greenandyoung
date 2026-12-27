@@ -1,17 +1,19 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/mongodb'
 import { toObjectId } from '@/lib/db-helpers'
+import { requireAdminRole, SALES_ROLES, toAdminAuthErrorResponse } from '@/lib/admin-auth'
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    await requireAdminRole(SALES_ROLES, request.headers)
     const { id } = await params
     const json = await request.json()
     const { status } = json
 
-    if (!status) {
+    if (!status || typeof status !== 'string') {
       return NextResponse.json({ error: 'Status is required' }, { status: 400 })
     }
 
@@ -22,8 +24,10 @@ export async function PATCH(
     )
 
     return NextResponse.json({ success: true, id, status })
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const authRes = toAdminAuthErrorResponse(error)
+    if (authRes) return authRes
     console.error('API Single Appointment PATCH Error:', error)
-    return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to update appointment.' }, { status: 500 })
   }
 }

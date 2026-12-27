@@ -76,7 +76,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: '3 BHK Luxury Complete Home Setup',
         duration: '45 DAYS',
         tag: 'MOST POPULAR',
-        image: '/images/interiors/penthouse-living.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
         desc: 'Complete end-to-end architectural execution from 3D laser survey to final key handover for luxury 3 BHK residences across Noida & Gurgaon.',
         subServices: [
           '3D BIM Laser Survey & Space Reconfiguration',
@@ -88,9 +88,9 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹4.5 Lakhs',
         portfolio: [
-          '/images/interiors/penthouse-living.jpg',
-          '/images/interiors/modular-kitchen.jpg',
-          '/images/interiors/master-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
         ],
         faqs: [
           {
@@ -112,7 +112,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: '4 BHK & Duplex Penthouse Suite',
         duration: '60 DAYS',
         tag: 'SIGNATURE PENTHOUSE',
-        image: '/images/interiors/dining-suite.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
         desc: 'Bespoke architectural luxury for sprawling penthouses and duplexes featuring double-height feature walls, walk-in dressing suites, and Italian marble finishes.',
         subServices: [
           'Double-Height Living Room Cladding (22-Ft Clearance)',
@@ -124,9 +124,9 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹8.5 Lakhs',
         portfolio: [
-          '/images/interiors/dining-suite.jpg',
-          '/images/interiors/penthouse-living.jpg',
-          '/images/interiors/walkin-wardrobe.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg',
         ],
         faqs: [
           {
@@ -144,7 +144,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Independent Luxury Villa & Estate',
         duration: '75 DAYS',
         tag: 'BESPOKE ESTATE',
-        image: '/images/interiors/media-lounge.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/media-lounge.jpg',
         desc: 'Comprehensive multi-level estate interior architecture, landscape balcony integration, private elevator cladding, and specialized sanctuaries.',
         subServices: [
           'Multi-Level Interior Architecture & Civil Demolition',
@@ -155,9 +155,9 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹14 Lakhs',
         portfolio: [
-          '/images/interiors/media-lounge.jpg',
-          '/images/interiors/dining-suite.jpg',
-          '/images/interiors/mandir-sanctuary.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/media-lounge.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg',
         ],
         faqs: [
           {
@@ -184,7 +184,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'German Precision Modular Kitchen',
         duration: '21 DAYS',
         tag: 'GERMAN ENGINEERING',
-        image: '/images/interiors/modular-kitchen.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
         desc: 'Precision modular kitchen engineered with German Blum Legrabox drawer systems, anti-fingerprint super-matte cabinetry, and Brazilian quartzite countertops.',
         subServices: [
           '3D Ergonomic Work Triangle Layout Simulation',
@@ -195,9 +195,9 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹3.2 Lakhs',
         portfolio: [
-          '/images/interiors/modular-kitchen.jpg',
-          '/images/interiors/modular-kitchen-2.jpg',
-          '/images/interiors/dining-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen-2.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
         ],
         faqs: [
           {
@@ -215,7 +215,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Dining Suites & Crockery Consoles',
         duration: '18 DAYS',
         tag: 'ENTERTAINING SUITE',
-        image: '/images/interiors/dining-suite.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
         desc: 'Elevate family gatherings with bespoke monolithic 8 to 12-seater dining tables, illuminated smoked glass crockery units, and bar consoles.',
         subServices: [
           '10-Seater Monolith Quartzite or Marble Dining Table',
@@ -225,8 +225,8 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹2.4 Lakhs',
         portfolio: [
-          '/images/interiors/dining-suite.jpg',
-          '/images/interiors/modular-kitchen.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
         ],
         faqs: [
           {
@@ -240,7 +240,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Concealed Utility & Laundry Space',
         duration: '10 DAYS',
         tag: 'SMART UTILITY',
-        image: '/images/interiors/modular-kitchen-2.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen-2.jpg',
         desc: 'Turn neglected utility balconies into sleek, concealed laundry and storage zones with marine-grade waterproof cabinetry.',
         subServices: [
           'Stackable Washer & Dryer Enclosure Cabinetry',
@@ -250,7 +250,7 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹1.2 Lakhs',
         portfolio: [
-          '/images/interiors/modular-kitchen-2.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen-2.jpg',
         ],
         faqs: [
           {
@@ -277,7 +277,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Master Sanctuary Bedroom Suite',
         duration: '24 DAYS',
         tag: 'PRESIDENTIAL SUITE',
-        image: '/images/interiors/master-suite.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
         desc: 'Recharge in acoustic serenity. Fluted American walnut paneling, king-size bespoke bouclé bed, and integrated ambient nightstand lighting.',
         subServices: [
           'Acoustic Headboard Wall with Integrated Brass Reveals',
@@ -288,9 +288,9 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹2.8 Lakhs',
         portfolio: [
-          '/images/interiors/master-suite.jpg',
-          '/images/interiors/master-suite-2.jpg',
-          '/images/interiors/walkin-wardrobe.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite-2.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg',
         ],
         faqs: [
           {
@@ -304,7 +304,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Boutique Walk-In Wardrobe Suite',
         duration: '20 DAYS',
         tag: 'COUTURE DRESSING',
-        image: '/images/interiors/walkin-wardrobe.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg',
         desc: 'Private dressing room inspired by high fashion boutiques. Smoked glass display cabinets, leather jewelry island, and sensor-activated vertical LEDs.',
         subServices: [
           'Floor-to-Ceiling Smoked Glass & Dark Bronze Aluminium Framing',
@@ -315,9 +315,9 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹2.6 Lakhs',
         portfolio: [
-          '/images/interiors/walkin-wardrobe.jpg',
-          '/images/interiors/walkin-wardrobe-2.jpg',
-          '/images/interiors/master-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/walkin-wardrobe-2.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
         ],
         faqs: [
           {
@@ -331,7 +331,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Kids Bedroom & Executive Study',
         duration: '18 DAYS',
         tag: 'CREATIVE & DYNAMIC',
-        image: '/images/interiors/master-suite-2.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite-2.jpg',
         desc: 'Optimized multi-functional rooms with single/bunk beds, ergonomic study consoles, bookshelf cabinetry, and soft pastels.',
         subServices: [
           'Ergonomic Workstation with Cable Management Channels',
@@ -341,7 +341,7 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹1.8 Lakhs',
         portfolio: [
-          '/images/interiors/master-suite-2.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite-2.jpg',
         ],
         faqs: [
           {
@@ -368,7 +368,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Sacred Mandir (Pooja Room)',
         duration: '15 DAYS',
         tag: 'SPIRITUAL SANCTUM',
-        image: '/images/interiors/mandir-sanctuary.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg',
         desc: 'A divine personal sanctuary crafted according to Vastu Shastra. Translucent backlit golden honey onyx, laser-cut champagne brass jaalis, and floating marble altars.',
         subServices: [
           'Backlit Translucent Iranian Honey Onyx Feature Wall',
@@ -379,8 +379,8 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹1.8 Lakhs',
         portfolio: [
-          '/images/interiors/mandir-sanctuary.jpg',
-          '/images/interiors/mandir-sanctuary-2.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary-2.jpg',
         ],
         faqs: [
           {
@@ -394,7 +394,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'False Ceilings & Architectural Lighting',
         duration: '14 DAYS',
         tag: 'AMBIENT LUXURY',
-        image: '/images/interiors/penthouse-living.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
         desc: 'Transform raw ceilings into sculptural architectural planes. Gypsum cove details, magnetic track spotlights, and warm 2700K indirect perimeter glow.',
         subServices: [
           'Saint-Gobain Gyproc Moisture-Resistant False Ceilings',
@@ -404,8 +404,8 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹1.5 Lakhs',
         portfolio: [
-          '/images/interiors/penthouse-living.jpg',
-          '/images/interiors/master-suite.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
         ],
         faqs: [
           {
@@ -419,7 +419,7 @@ export const fallbackInteriorServicesData: Category[] = [
         name: 'Living Accent Walls, TV Units & Balconies',
         duration: '12 DAYS',
         tag: 'BESPOKE FOYER & DECK',
-        image: '/images/interiors/media-lounge.jpg',
+        image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/media-lounge.jpg',
         desc: 'Focal feature walls with fluted charcoal louvers, sintered stone cladding, floating TV consoles, designer shoe racks, and balcony gardens.',
         subServices: [
           'Sintered Stone or Italian Marble TV Backsplash',
@@ -429,8 +429,8 @@ export const fallbackInteriorServicesData: Category[] = [
         ],
         price: 'From ₹1.6 Lakhs',
         portfolio: [
-          '/images/interiors/media-lounge.jpg',
-          '/images/interiors/penthouse-living.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/media-lounge.jpg',
+          'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
         ],
         faqs: [
           {

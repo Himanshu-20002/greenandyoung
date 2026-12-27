@@ -40,7 +40,7 @@ const ROOM_SHOWCASES: RoomShowcase[] = [
     id: 'penthouse-living',
     title: 'Duplex Penthouse Living',
     category: 'Complete Turnkey',
-    image: '/images/interiors/penthouse-living.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
     location: 'Jaypee Greens, Greater Noida',
     specs: [
       {
@@ -67,7 +67,7 @@ const ROOM_SHOWCASES: RoomShowcase[] = [
     id: 'modular-kitchen',
     title: 'German Minimalist Kitchen',
     category: 'Modular Architecture',
-    image: '/images/interiors/modular-kitchen.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
     location: 'Godrej Woods, Sector 43 Noida',
     specs: [
       {
@@ -94,7 +94,7 @@ const ROOM_SHOWCASES: RoomShowcase[] = [
     id: 'master-suite',
     title: 'Acoustic Master Suite',
     category: 'Private Residence',
-    image: '/images/interiors/master-suite.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg',
     location: 'Ambience Tiverton, Sector 50 Noida',
     specs: [
       {
@@ -121,7 +121,7 @@ const ROOM_SHOWCASES: RoomShowcase[] = [
     id: 'spa-bathroom',
     title: 'Calacatta Spa Sanctuary',
     category: 'Bath Architecture',
-    image: '/images/interiors/spa-bathroom.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/spa-bathroom.jpg',
     location: 'ATS Knightsbridge, Sector 124 Noida',
     specs: [
       {

@@ -2,15 +2,17 @@
 
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
-import { sendEmail } from '@/lib/emails'
+import { sendEmail, escapeHtml, sanitizeEmailSubject } from '@/lib/emails'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, SALES_ROLES } from '@/lib/admin-auth'
 
-export async function updateBookingStatusAction(id: string, status: string, notes?: string, changedBy: string = 'ADMIN') {
+export async function updateBookingStatusAction(id: string, status: string, notes?: string) {
   try {
+    const admin = await requireAdminRole(SALES_ROLES)
     const queryId = toObjectId(id)
     const historyItem = {
       status,
-      changedBy,
+      changedBy: admin.email,
       notes: notes || `Status updated to ${status} via Server Action.`,
       createdAt: new Date(),
     }
@@ -28,17 +30,22 @@ export async function updateBookingStatusAction(id: string, status: string, note
     })
 
     if (updatedBooking) {
+      const safeCustomerName = escapeHtml(updatedBooking.customerName || 'Valued Client')
+      const safePreferredDate = escapeHtml(new Date(updatedBooking.preferredDate).toDateString())
+      const safePreferredTime = escapeHtml(updatedBooking.preferredTime || '')
+      const safePackageTitle = escapeHtml(updatedBooking.packageTitle || 'turnkey interior')
+
       if (status === 'CONFIRMED' && updatedBooking.email) {
         await sendEmail({
           to: updatedBooking.email,
-          subject: `Your Consultation is Confirmed! [${updatedBooking.bookingReference}]`,
-          html: `<p>Dear ${updatedBooking.customerName}, your design consultation has been confirmed by our specialists for ${new Date(updatedBooking.preferredDate).toDateString()} at ${updatedBooking.preferredTime}. We look forward to welcoming you!</p>`,
+          subject: sanitizeEmailSubject(`Your Consultation is Confirmed! [${updatedBooking.bookingReference || ''}]`),
+          html: `<p>Dear ${safeCustomerName}, your design consultation has been confirmed by our specialists for ${safePreferredDate} at ${safePreferredTime}. We look forward to welcoming you!</p>`,
         }).catch(err => console.error('Email failed:', err))
       } else if (status === 'COMPLETED' && updatedBooking.email) {
         await sendEmail({
           to: updatedBooking.email,
-          subject: `How was your Green & Young Interiors experience?`,
-          html: `<p>Dear ${updatedBooking.customerName}, we hope you loved your ${updatedBooking.packageTitle || 'turnkey interior'} experience. Please share your feedback on our site!</p>`,
+          subject: sanitizeEmailSubject(`How was your Green & Young Interiors experience?`),
+          html: `<p>Dear ${safeCustomerName}, we hope you loved your ${safePackageTitle} experience. Please share your feedback on our site!</p>`,
         }).catch(err => console.error('Email failed:', err))
       }
     }
@@ -53,6 +60,7 @@ export async function updateBookingStatusAction(id: string, status: string, note
 
 export async function deleteBookingAction(id: string) {
   try {
+    await requireAdminRole(SALES_ROLES)
     const queryId = toObjectId(id)
     await db.collection('bookings').deleteOne({
       $or: [{ _id: queryId }, { id }],

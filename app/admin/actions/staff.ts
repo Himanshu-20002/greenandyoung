@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, SUPER_ADMIN_ROLES } from '@/lib/admin-auth'
 
 export async function createStaffMember(data: { name: string; role: string; imageUrl?: string; rating?: number }) {
   try {
+    await requireAdminRole(SUPER_ADMIN_ROLES)
     const doc = {
       name: data.name,
       role: data.role,
@@ -24,6 +26,7 @@ export async function createStaffMember(data: { name: string; role: string; imag
 
 export async function updateStaffMember(id: string, data: { name: string; role: string; imageUrl?: string; rating?: number }) {
   try {
+    await requireAdminRole(SUPER_ADMIN_ROLES)
     const queryId = toObjectId(id)
     await db.collection('staff').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -47,6 +50,7 @@ export async function updateStaffMember(id: string, data: { name: string; role: 
 
 export async function toggleStaffActive(id: string, active: boolean) {
   try {
+    await requireAdminRole(SUPER_ADMIN_ROLES)
     const queryId = toObjectId(id)
     await db.collection('staff').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -62,6 +66,7 @@ export async function toggleStaffActive(id: string, active: boolean) {
 
 export async function deleteStaffMember(id: string) {
   try {
+    await requireAdminRole(SUPER_ADMIN_ROLES)
     const queryId = toObjectId(id)
     await db.collection('staff').deleteOne({
       $or: [{ _id: queryId }, { id }],

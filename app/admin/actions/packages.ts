@@ -4,9 +4,11 @@ import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc } from '@/lib/db-helpers'
 import { packageSchema } from '@/lib/schemas'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function createExperiencePackage(formData: any) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const validated = packageSchema.parse(formData)
     const doc = {
       title: validated.title,
@@ -37,6 +39,7 @@ export async function createExperiencePackage(formData: any) {
 
 export async function updateExperiencePackage(id: string, formData: any) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const validated = packageSchema.parse(formData)
     const queryId = toObjectId(id)
     const updateData = {
@@ -71,6 +74,7 @@ export async function updateExperiencePackage(id: string, formData: any) {
 
 export async function togglePackageActive(id: string, active: boolean) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('experience_packages').updateOne(
       { $or: [{ _id: queryId }, { id }] },
@@ -87,6 +91,7 @@ export async function togglePackageActive(id: string, active: boolean) {
 
 export async function deleteExperiencePackage(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('experience_packages').deleteOne({
       $or: [{ _id: queryId }, { id }],

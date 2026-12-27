@@ -37,6 +37,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform-gpu" style={{ transform: 'translateZ(0)' }}>
       {/* Collapsible Professional TopBar on scroll (Reflow-Free CSS Grid Transition) */}
       <div
+        data-site-header-bar
         className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${isScrolled ? 'grid-rows-[0fr] opacity-0 pointer-events-none' : 'grid-rows-[1fr] opacity-100'
           }`}
       >
@@ -47,6 +48,7 @@ export function Header() {
 
       {/* Main Navbar with Glassmorphism and Consistent Padding */}
       <div
+        data-site-header-bar
         className={`transition-all duration-300 border-b ${isScrolled
           ? 'bg-white/99 backdrop-blur-xl border-[#E7E5E4] shadow-md'
           : 'bg-white/99 backdrop-blur-lg border-[#FAF8F5]/50 shadow-sm'

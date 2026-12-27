@@ -3,6 +3,7 @@ import { db } from '@/lib/mongodb'
 import { appointmentSchema } from '@/lib/schemas'
 import { triggerZapierWebhook } from '@/lib/zapier'
 import { normalizeDoc, normalizeDocs } from '@/lib/db-helpers'
+import { requireAdminRole, SALES_ROLES, toAdminAuthErrorResponse } from '@/lib/admin-auth'
 
 // POST: Submit a new general appointment
 export async function POST(request: Request) {
@@ -57,16 +58,19 @@ export async function POST(request: Request) {
 }
 
 // GET: Fetch all general appointments for Admin Dashboard
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    await requireAdminRole(SALES_ROLES, request.headers)
     const appointments = await db
       .collection('appointments')
       .find({})
       .sort({ createdAt: -1 })
       .toArray()
     return NextResponse.json(normalizeDocs(appointments))
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const authRes = toAdminAuthErrorResponse(error)
+    if (authRes) return authRes
     console.error('API Appointments GET Error:', error)
-    return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to fetch appointments.' }, { status: 500 })
   }
 }

@@ -3,9 +3,11 @@
 import { db } from '@/lib/mongodb'
 import { toObjectId, normalizeDoc, normalizeDocs } from '@/lib/db-helpers'
 import { revalidatePath } from 'next/cache'
+import { requireAdminRole, CATALOGUE_ROLES } from '@/lib/admin-auth'
 
 export async function getHeroSlides() {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const slides = await db
       .collection('hero_slides')
       .find({})
@@ -31,6 +33,7 @@ export async function createHeroSlide(data: {
   sortOrder?: number
 }) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const doc = {
       bgImage: data.bgImage,
       frameImage: data.frameImage,
@@ -72,6 +75,7 @@ export async function updateHeroSlide(
   }
 ) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     const updatedData: any = { ...data, updatedAt: new Date() }
     if (data.packageId === '') updatedData.packageId = null
@@ -95,6 +99,7 @@ export async function updateHeroSlide(
 
 export async function deleteHeroSlide(id: string) {
   try {
+    await requireAdminRole(CATALOGUE_ROLES)
     const queryId = toObjectId(id)
     await db.collection('hero_slides').deleteOne({
       $or: [{ _id: queryId }, { id }],
@@ -107,10 +112,19 @@ export async function deleteHeroSlide(id: string) {
   }
 }
 
+// Public homepage telemetry action — intentionally unauthenticated, with strict input validation
 export async function trackHeroEvent(slideId: string, eventType: 'IMPRESSION' | 'CLICK') {
   try {
+    if (
+      typeof slideId !== 'string' ||
+      slideId.trim().length === 0 ||
+      slideId.length > 64 ||
+      (eventType !== 'IMPRESSION' && eventType !== 'CLICK')
+    ) {
+      return { success: false, error: 'Invalid hero event payload.' }
+    }
     const event = {
-      heroSlideId: slideId,
+      heroSlideId: slideId.trim(),
       eventType,
       createdAt: new Date(),
     }

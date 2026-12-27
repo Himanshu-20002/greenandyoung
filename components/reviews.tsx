@@ -29,9 +29,9 @@ const REVIEW_STORIES: ReviewStory[] = [
     tag: 'Complete Handover',
     text: 'From the Italian marble polishing to the custom fluted acoustic living room, Green & Young delivered pure perfection in 45 days. The 3D VR walkthrough matched the physical handover 1:1.',
     images: [
-      { src: '/images/interiors/penthouse-living.jpg', alt: 'Fluted acoustic living room at Godrej Woods' },
-      { src: '/images/interiors/dining-suite.jpg', alt: 'Monolith quartzite dining suite' },
-      { src: '/images/interiors/master-suite.jpg', alt: 'Bespoke master bedroom sanctuary' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg', alt: 'Fluted acoustic living room at Godrej Woods' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg', alt: 'Monolith quartzite dining suite' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite.jpg', alt: 'Bespoke master bedroom sanctuary' },
     ],
   },
   {
@@ -42,9 +42,9 @@ const REVIEW_STORIES: ReviewStory[] = [
     tag: 'Super Luxury Handover',
     text: 'Flawless modular kitchen with Blum hardware, quartz island, and bespoke veneer millwork. Zero hidden charges and the site engineers maintained pristine cleanliness throughout.',
     images: [
-      { src: '/images/interiors/modular-kitchen.jpg', alt: 'German precision quartz island kitchen' },
-      { src: '/images/interiors/modular-kitchen-2.jpg', alt: 'Concealed appliance wall cabinetry' },
-      { src: '/images/interiors/dining-suite.jpg', alt: 'Formal dining area handover' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg', alt: 'German precision quartz island kitchen' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen-2.jpg', alt: 'Concealed appliance wall cabinetry' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/dining-suite.jpg', alt: 'Formal dining area handover' },
     ],
   },
   {
@@ -55,9 +55,9 @@ const REVIEW_STORIES: ReviewStory[] = [
     tag: 'Villa Architecture',
     text: 'Our double-height feature wall and custom onyx-backlit Mandir are absolute showstoppers. Their complete interior team handled civil and MEP hurdles effortlessly.',
     images: [
-      { src: '/images/interiors/mandir-sanctuary.jpg', alt: 'Backlit translucent onyx Mandir sanctuary' },
-      { src: '/images/interiors/mandir-sanctuary-2.jpg', alt: 'Brass jaali puja room detail' },
-      { src: '/images/interiors/penthouse-living.jpg', alt: 'Double-height villa living lounge' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg', alt: 'Backlit translucent onyx Mandir sanctuary' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary-2.jpg', alt: 'Brass jaali puja room detail' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg', alt: 'Double-height villa living lounge' },
     ],
   },
   {
@@ -68,9 +68,9 @@ const REVIEW_STORIES: ReviewStory[] = [
     tag: 'Bespoke Millwork',
     text: 'Exceptional craftsmanship in walk-in wardrobes, concealed sensor lighting, and acoustic ceilings. Truly a five-star hotel sanctuary inside our private residence.',
     images: [
-      { src: '/images/interiors/walkin-wardrobe.jpg', alt: 'Fluted glass walk-in wardrobe atelier' },
-      { src: '/images/interiors/walkin-wardrobe-2.jpg', alt: 'Custom sensor-lit dressing suite' },
-      { src: '/images/interiors/spa-bathroom.jpg', alt: 'Calacatta marble spa bathroom' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg', alt: 'Fluted glass walk-in wardrobe atelier' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/walkin-wardrobe-2.jpg', alt: 'Custom sensor-lit dressing suite' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/spa-bathroom.jpg', alt: 'Calacatta marble spa bathroom' },
     ],
   },
   {
@@ -81,9 +81,9 @@ const REVIEW_STORIES: ReviewStory[] = [
     tag: 'On-Time Handover',
     text: 'The master suite with its floating vanity and ambient warm cove lighting exceeded every expectation. Green & Young turned our bare apartment shell into an architectural masterpiece.',
     images: [
-      { src: '/images/interiors/master-suite-2.jpg', alt: 'Ambient cove-lit master suite' },
-      { src: '/images/interiors/spa-bathroom.jpg', alt: 'Luxury spa bath sanctuary' },
-      { src: '/images/interiors/walkin-wardrobe.jpg', alt: 'Walk-in wardrobe craftsmanship' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/master-suite-2.jpg', alt: 'Ambient cove-lit master suite' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/spa-bathroom.jpg', alt: 'Luxury spa bath sanctuary' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg', alt: 'Walk-in wardrobe craftsmanship' },
     ],
   },
   {
@@ -94,9 +94,9 @@ const REVIEW_STORIES: ReviewStory[] = [
     tag: 'Executive Luxury',
     text: 'Unmatched quality of PU finish cabinetry, German architectural hardware, and daily WhatsApp site progress logs. Highly recommended for discerning homeowners.',
     images: [
-      { src: '/images/interiors/media-lounge.jpg', alt: 'Acoustic midnight private cinema lounge' },
-      { src: '/images/interiors/penthouse-living.jpg', alt: 'Luxury residence living area' },
-      { src: '/images/interiors/modular-kitchen.jpg', alt: 'PU finish modular kitchen' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/media-lounge.jpg', alt: 'Acoustic midnight private cinema lounge' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg', alt: 'Luxury residence living area' },
+      { src: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg', alt: 'PU finish modular kitchen' },
     ],
   },
 ]

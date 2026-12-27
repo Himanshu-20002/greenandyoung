@@ -29,7 +29,7 @@ const TRENDS: TrendItem[] = [
       'Human-centric 2700K ambient cove profiles',
       'Seamless Italian microcement architectural wash',
     ],
-    image: '/images/interiors/penthouse-living.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/penthouse-living.jpg',
     societies: 'ATS Knightsbridge & DLF Camellias',
   },
   {
@@ -45,7 +45,7 @@ const TRENDS: TrendItem[] = [
       'Anti-fingerprint matte nano-finish cabinetry',
       'Integrated under-counter champagne bar & chill zones',
     ],
-    image: '/images/interiors/modular-kitchen.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/modular-kitchen.jpg',
     societies: 'The Camellias & Gulshan Dynasty',
   },
   {
@@ -61,7 +61,7 @@ const TRENDS: TrendItem[] = [
       'Handcrafted Italian leather & velvet accessories trays',
       'Concealed full-length swivel dressing mirror',
     ],
-    image: '/images/interiors/walkin-wardrobe.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/interiors/walkin-wardrobe.jpg',
     societies: 'Experion Windchants & Jaypee Greens',
   },
   {
@@ -77,7 +77,7 @@ const TRENDS: TrendItem[] = [
       'Smoke-sealed motorized incense ventilation channel',
       'Hidden push-to-open teakwood puja storage drawers',
     ],
-    image: '/images/interiors/mandir-sanctuary.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385120/green-and-young/interiors/mandir-sanctuary.jpg',
     societies: 'Supernova Spira & DLF Magnolias',
   },
   {
@@ -93,7 +93,7 @@ const TRENDS: TrendItem[] = [
       'Thermostatic multi-jet ceiling rain cascade',
       'Anti-fog ambient backlit fluted stone vanity mirror',
     ],
-    image: '/images/interiors/spa-bathroom.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385121/green-and-young/interiors/spa-bathroom.jpg',
     societies: 'Godrej Woods & Jaypee Pavilion Court',
   },
 ]

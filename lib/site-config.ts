@@ -105,16 +105,15 @@ export const siteConfig: SiteConfig = {
     whatsapp: "https://wa.me/+919971813161",
   },
   assets: {
-    logo: "/images/logo/logo.webp",
-    icon: "/images/logo/Tab_logo.png",
-    ogImage: "/images/logo/logo.webp",
+    logo: "https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/brand/brand-logo.webp",
+    icon: "https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/brand/brand-mark.png",
+    ogImage: "https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385122/green-and-young/brand/brand-logo.webp",
   },
   navLinks: [
-    { href: "/", label: "Home" },
+    { href: "/interior-studio", label: "Interior Studio" },
     { href: "/#services", label: "Designs" },
     { href: "/#gallery", label: "Portfolio" },
     { href: "/#transformations", label: "Transformations" },
-    { href: "/#latest-trends", label: "Latest Trends" },
     { href: "/about", label: "About" },
   ],
 }

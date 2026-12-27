@@ -38,7 +38,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'Dainik Jagran Leadership Conclave',
     description:
       'Presented by Gautam Buddha Nagar Police Commissioner Laxmi Singh and MLA Pankaj Singh for exemplary integrity, execution speed, and quality in complete luxury interiors.',
-    image: '/awards/Award0.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385108/green-and-young/awards/award-01.jpg',
     side: 'left',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[24vw] lg:max-w-[350px]',
@@ -54,7 +54,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'Business Titans Dubai Conclave',
     description:
       'Awarded at the prestigious Business Titans Dubai Conclave for groundbreaking luxury home transformations and superior complete home execution.',
-    image: '/awards/Award1.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385108/green-and-young/awards/award-02.jpg',
     side: 'right',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[22vw] lg:max-w-[320px]',
@@ -70,7 +70,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'National Design Conclave',
     description:
       'Won the award for "Best Luxury Interior Designers", celebrating visionary design aesthetics and architectural excellence.',
-    image: '/awards/award-6.png',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385109/green-and-young/awards/award-07.png',
     side: 'left',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[25vw] lg:max-w-[365px]',
@@ -86,7 +86,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'Apartment Times Annual Gala',
     description:
       'Awarded by Apartment Times for architectural finesse and flawless interior execution across high-rise luxury apartment residences.',
-    image: '/awards/Award2.jpg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385108/green-and-young/awards/award-03.jpg',
     side: 'right',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[27vw] lg:max-w-[400px]',
@@ -102,7 +102,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'Harmony Conclave & Awards',
     description:
       'Honored at the Apartment Times Harmony Conclave for enduring luxury craftsmanship, fine materials, and unmatched client satisfaction.',
-    image: '/awards/award7.png',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385109/green-and-young/awards/award-08.png',
     side: 'left',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[23vw] lg:max-w-[335px]',
@@ -118,7 +118,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'Excellence Leadership Summit',
     description:
       'Awarded by Chess Grandmaster Vidit Gujrathi for precision planning, zero-defect engineering, and on-time turnarounds in modern luxury interiors.',
-    image: '/awards/award-5.png',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385108/green-and-young/awards/award-06.png',
     side: 'right',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[25vw] lg:max-w-[365px]',
@@ -134,7 +134,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'Harmony Estate & AOA Conclave',
     description:
       'Presented at the Harmony Estate & AOA Conclave in recognition of elite commercial precision and premium living standards.',
-    image: '/awards/award3.jpeg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385108/green-and-young/awards/award-04.jpg',
     side: 'left',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[26vw] lg:max-w-[385px]',
@@ -150,7 +150,7 @@ export const AWARDS_DATA: AwardItem[] = [
     conclave: 'NCR Civic & Infrastructure Forum',
     description:
       'Awarded for setting new benchmarks in premium residential interiors and transforming NCR homes into modern architectural marvels.',
-    image: '/awards/award-4.jpeg',
+    image: 'https://res.cloudinary.com/dnmebxa5g/image/upload/f_auto,q_auto/v1798385108/green-and-young/awards/award-05.jpg',
     side: 'right',
     aspectClass: 'aspect-[3/2]',
     widthClass: 'lg:w-[23vw] lg:max-w-[335px]',
